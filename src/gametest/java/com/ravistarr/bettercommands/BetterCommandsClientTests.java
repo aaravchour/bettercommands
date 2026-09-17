@@ -1,0 +1,20 @@
+package com.ravistarr.bettercommands;
+
+import com.ravistarr.bettercommands.config.BetterCommandsConfigScreen;
+import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
+import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
+import net.minecraft.client.gui.screens.Screen;
+
+public final class BetterCommandsClientTests implements FabricClientGameTest {
+    @Override
+    public void runTest(ClientGameTestContext context) {
+        try (var world = context.worldBuilder().create()) {
+            // Dev runtime includes Cloth Config, so the unified screen opens the tabbed Cloth UI.
+            context.setScreen(() -> BetterCommandsConfigScreen.of(null));
+            context.waitForScreen(Screen.class);
+            context.takeScreenshot("bettercommands-settings-cloth");
+            context.setScreen(() -> null);
+            context.waitForScreen(null);
+        }
+    }
+}

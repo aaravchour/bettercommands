@@ -1,0 +1,15 @@
+{
+  "config.bettercommands.title": "ravistarr's better commands",
+  "config.bettercommands.tab.effects": "Effects",
+  "config.bettercommands.tab.enchantments": "Enchantments",
+  "config.bettercommands.fallback_hint": "Install Cloth Config for the tabbed settings screen",
+  "config.bettercommands.numeral_style": "Numeral Style",
+  "config.betterenchantcommand.removeAnvilCostLimit": "Remove Anvil Cost Limit",
+  "config.betterenchantcommand.forceEnchantAnyItem": "Force Enchant Any Item",
+  "config.betterenchantcommand.useArabicNumerals": "Numeral Style",
+  "config.betterenchantcommand.maxEffectRadius": "Max Frost Walker Radius",
+  "config.betterenchantcommand.maxProjectiles": "Max Multishot Projectiles",
+  "config.betterenchantcommand.maxEnchantedDrops": "Max Enchanted Drops",
+  "config.betterenchantcommand.maxMovementMultiplier": "Max Movement Multiplier",
+  "config.betterenchantcommand.maxEnchantmentImpulse": "Max Enchantment Impulse"
+}

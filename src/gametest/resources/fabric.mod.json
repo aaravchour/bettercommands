@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "bettercommands-test",
+  "version": "1.0.0",
+  "name": "Better Commands Tests",
+  "environment": "*",
+  "entrypoints": {
+    "fabric-gametest": [
+      "com.ravistarr.bettereffectcommand.EffectContractTests",
+      "com.ravistarr.bettereffectcommand.EffectSafetyTests",
+      "com.ravistarr.bettereffectcommand.RaidScalingTests",
+      "com.ravistarr.bettereffectcommand.TrialScalingTests",
+      "com.ravistarr.betterenchantcommand.EnchantmentScalingTests",
+      "com.ravistarr.bettercommands.BetterCommandsCommandTests"
+    ],
+    "fabric-client-gametest": [
+      "com.ravistarr.bettercommands.BetterCommandsClientTests",
+      "com.ravistarr.bettereffectcommand.EffectClientTests",
+      "com.ravistarr.betterenchantcommand.EnchantmentClientTests"
+    ]
+  },
+  "depends": {"bettercommands": "*"}
+}

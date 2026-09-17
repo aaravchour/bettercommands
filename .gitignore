@@ -1,0 +1,13 @@
+/effectlimit/
+/enchantlimit/
+.gradle/
+/build/
+/run/
+/logs/
+.idea/
+*.iml
+.DS_Store
+*.log
+.env
+.env.*
+*.hprof
