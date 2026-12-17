@@ -6,17 +6,17 @@
   "environment": "*",
   "entrypoints": {
     "fabric-gametest": [
-      "com.ravistarr.bettereffectcommand.EffectContractTests",
-      "com.ravistarr.bettereffectcommand.EffectSafetyTests",
-      "com.ravistarr.bettereffectcommand.RaidScalingTests",
-      "com.ravistarr.bettereffectcommand.TrialScalingTests",
-      "com.ravistarr.betterenchantcommand.EnchantmentScalingTests",
+      "com.ravistarr.bettercommands.EffectContractTests",
+      "com.ravistarr.bettercommands.EffectSafetyTests",
+      "com.ravistarr.bettercommands.RaidScalingTests",
+      "com.ravistarr.bettercommands.TrialScalingTests",
+      "com.ravistarr.bettercommands.EnchantmentScalingTests",
       "com.ravistarr.bettercommands.BetterCommandsCommandTests"
     ],
     "fabric-client-gametest": [
       "com.ravistarr.bettercommands.BetterCommandsClientTests",
-      "com.ravistarr.bettereffectcommand.EffectClientTests",
-      "com.ravistarr.betterenchantcommand.EnchantmentClientTests"
+      "com.ravistarr.bettercommands.DisplayClientTests",
+      "com.ravistarr.bettercommands.EnchantmentClientTests"
     ]
   },
   "depends": {"bettercommands": "*"}

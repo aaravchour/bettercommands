@@ -1,8 +1,5 @@
 package com.ravistarr.bettercommands.config;
 
-import com.ravistarr.bettereffectcommand.config.BetterEffectCommandConfig;
-import com.ravistarr.bettereffectcommand.config.BetterEffectCommandConfigScreen;
-import com.ravistarr.betterenchantcommand.config.BetterEnchantCommandConfigScreen;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.Screen;
@@ -31,11 +28,11 @@ public final class BetterCommandsVanillaConfigScreen extends Screen {
     protected void init() {
         int x = this.width / 2 - 100;
         int y = this.height / 4;
-        this.addRenderableWidget(Button.builder(tabLabel(BetterCommandsConfigScreen.EFFECT_TAB_KEY), button ->
-            openTab(new BetterEffectCommandConfigScreen(this)))
+        this.addRenderableWidget(Button.builder(tabLabel(BetterCommandsConfigScreen.DISPLAY_TAB_KEY), button ->
+            openTab(new DisplaySettingsScreen(this)))
             .bounds(x, y, 200, TAB_HEIGHT).build());
         this.addRenderableWidget(Button.builder(tabLabel(BetterCommandsConfigScreen.ENCHANTMENT_TAB_KEY), button ->
-            openTab(new BetterEnchantCommandConfigScreen(this)))
+            openTab(new EnchantmentSettingsScreen(this)))
             .bounds(x, y + TAB_HEIGHT + TAB_SPACING, 200, TAB_HEIGHT).build());
         this.addRenderableWidget(Button.builder(CommonComponents.GUI_DONE, button -> onClose())
             .bounds(x, this.height - 28, 200, TAB_HEIGHT).build());
@@ -58,7 +55,7 @@ public final class BetterCommandsVanillaConfigScreen extends Screen {
     @Override
     public void onClose() {
         if (this.activeTab != this) {
-            BetterCommandsConfigScreen.saveAll();
+            BetterCommandsConfig.get().save();
         }
         this.minecraft.gui.setScreen(parent);
     }

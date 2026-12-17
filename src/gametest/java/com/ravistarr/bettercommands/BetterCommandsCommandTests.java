@@ -1,6 +1,6 @@
 package com.ravistarr.bettercommands;
 
-import com.ravistarr.betterenchantcommand.config.BetterEnchantCommandConfig;
+import com.ravistarr.bettercommands.config.BetterCommandsConfig;
 import net.fabricmc.fabric.api.gametest.v1.GameTest;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.gametest.framework.GameTestHelper;
@@ -14,7 +14,7 @@ public final class BetterCommandsCommandTests {
             .withPermission(net.minecraft.server.permissions.PermissionSet.ALL_PERMISSIONS)
             .withSuppressedOutput();
         var dispatcher = h.getLevel().getServer().getCommands().getDispatcher();
-        BetterEnchantCommandConfig config = BetterEnchantCommandConfig.get();
+        BetterCommandsConfig.Enchantments config = BetterCommandsConfig.enchantments();
         int originalRadius = config.maxEffectRadius;
 
         check(h, dispatcher.execute("bettercommands enchant maxEffectRadius", source) == 1, "Read command failed");

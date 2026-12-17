@@ -56,19 +56,17 @@ Other Minecraft versions and loaders (the old 1.21.1 / 1.21.11 / 26.1.2 /
 
 ## Configuration
 
-Both features share **one settings screen with a tab per module** (Effects,
-Enchantments), reachable from Mod Menu → *ravistarr's better commands*. If
+All settings are in **one screen** (Mod Menu → *ravistarr's better commands*) with
+a tab per section: **Display** (numeral style for enchantment levels and effect
+amplifiers) and **Enchantments**. If
 [Cloth Config](https://modrinth.com/project/cloth-config) is installed it
-provides the tabbed interface (recommended, optional); without it the mod
-falls back to a plain screen with buttons for the two sections.
+provides the tabbed interface (recommended, optional); without it the mod falls
+back to a plain screen with a button per section.
 
-Two familiar config files remain in use, one per feature:
-
-- `config/bettereffectcommand.json` — client numeral style (Roman default).
-  Your existing file is read as-is.
-- `config/betterenchantcommand.json` — anvil cost limit, force-enchant toggle,
-  numeral style, and the workload budgets. Your existing file is read as-is;
-  omitted settings use the documented defaults.
+Everything is stored in one file, `config/bettercommands.json`. Upgrading from
+1.0.0 or from the original mods? Your old `bettereffectcommand.json` and
+`betterenchantcommand.json` are migrated automatically on first launch and
+renamed to `*.migrated`.
 
 The enchantment module's settings can also be changed from the server with
 `/bettercommands enchant ...`, without editing files or restarting:
@@ -84,12 +82,12 @@ The enchantment module's settings can also be changed from the server with
 | `/bettercommands enchant maxEnchantmentImpulse <value>` | 4–256 | Knockback/Riptide/Lunge/Wind Burst cap. |
 
 Running a setting name alone shows its current value; toggles flip when run
-without an argument. Changes persist to `config/betterenchantcommand.json`
+without an argument. Changes persist to `config/bettercommands.json`
 immediately. These commands follow normal server permission rules, so they
 work from the console, command blocks, and `/execute` for operators.
 
-The effect module's numeral style can be changed in the Effects tab of the
-settings screen; its gameplay limits are fixed in the jar (see below).
+Numeral style is a client display setting, so it lives in the Display tab only.
+The effect module's gameplay limits are fixed in the jar (see above).
 
 ## Build and test
 
@@ -97,7 +95,7 @@ Requires Java 25 (Gradle provisions the toolchain).
 
 ```sh
 ./gradlew build            # compile, unit tests, production + sources jars
-./gradlew runGameTest      # server GameTests (41 tests)
+./gradlew runGameTest      # server GameTests (42 tests; also run by build)
 ./gradlew runClientGameTest
 ```
 
@@ -107,6 +105,14 @@ Test sources are excluded from the distributable.
 Cloth Config is compiled against for the tabbed settings screen but is an
 optional runtime dependency (`suggests`): install it for the tabbed UI, or
 play without it and use the plain fallback screen.
+
+## Roadmap: improving every command
+
+`/enchant` and `/effect` are done. [`docs/command-audit.md`](docs/command-audit.md)
+lists every vanilla command with its exact limits (read from the 26.2 jar),
+what lifting each one would cost, and a ranked shortlist of what's next
+(`/attribute`, `/give`, `/execute if blocks`, `/locate`, `/forceload`, ...).
+Requests and pull requests are welcome; see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Credits
 
