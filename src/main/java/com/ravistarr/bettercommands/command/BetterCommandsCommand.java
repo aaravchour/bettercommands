@@ -3,6 +3,7 @@ package com.ravistarr.bettercommands.command;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.minecraft.commands.CommandSourceStack;
+import net.minecraft.commands.CommandPermissionLevels;
 import net.minecraft.commands.Commands;
 
 import static net.minecraft.commands.Commands.literal;
@@ -16,7 +17,7 @@ public final class BetterCommandsCommand {
         CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, environment) -> {
             // Same level as vanilla /attribute and /enchant: operators and command blocks only.
             LiteralArgumentBuilder<CommandSourceStack> root = literal("bettercommands")
-                .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS));
+                .requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS));
             BetterCommandsEnchantSettingsCommand.nodes().forEach(root::then);
             root.then(BetterCommandsAttributeSettingsCommand.node(registryAccess));
             dispatcher.register(root);

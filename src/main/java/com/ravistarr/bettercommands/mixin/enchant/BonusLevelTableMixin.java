@@ -16,7 +16,7 @@ public abstract class BonusLevelTableMixin {
     private void bettercommands$extendChanceTable(LootContext context, CallbackInfoReturnable<Boolean> cir) {
         var condition = (BonusLevelTableCondition) (Object) this;
         var values = condition.values();
-        ItemInstance tool = context.getOptionalParameter(LootContextParams.TOOL);
+        ItemInstance tool = context.getOptional(LootContextParams.TOOL);
         int level = tool == null ? 0 : EnchantmentHelper.getItemEnchantmentLevel(condition.enchantment(), tool);
         if (values.size() >= 2 && level >= values.size()) {
             float last = values.getLast();

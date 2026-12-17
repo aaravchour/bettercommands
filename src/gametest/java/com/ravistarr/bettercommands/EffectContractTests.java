@@ -1,6 +1,5 @@
 package com.ravistarr.bettercommands;
 
-import com.mojang.brigadier.arguments.IntegerArgumentType;
 import com.mojang.brigadier.tree.ArgumentCommandNode;
 import com.mojang.brigadier.tree.CommandNode;
 import com.google.gson.JsonElement;
@@ -74,7 +73,7 @@ public final class EffectContractTests {
 
     @GameTest
     public void effectCommandTreeHasNoByteAmplifierBound(GameTestHelper helper) {
-        CommandNode<CommandSourceStack> root = helper.getLevel().getServer().getCommands().getDispatcher().getRoot();
+        CommandNode<CommandSourceStack> root = TestCommands.dispatcher().getRoot();
         CommandNode<CommandSourceStack> effect = child(root, "effect", helper);
         CommandNode<CommandSourceStack> give = child(effect, "give", helper);
         CommandNode<CommandSourceStack> targets = child(give, "targets", helper);
@@ -227,9 +226,15 @@ public final class EffectContractTests {
 
     private static void assertAmplifierMaximum(CommandNode<CommandSourceStack> node, GameTestHelper helper) {
         check(helper, node instanceof ArgumentCommandNode<?, ?>, "Amplifier node is not an argument");
-        Object type = ((ArgumentCommandNode<?, ?>) node).getType();
-        check(helper, type instanceof IntegerArgumentType, "Amplifier is not an integer argument");
-        check(helper, ((IntegerArgumentType) type).getMaximum() == Integer.MAX_VALUE, "Amplifier still has a command maximum");
+        // Since 26.4 the bounds are private to Mojang's IntegerArgument, so check what it accepts instead.
+        var type = ((ArgumentCommandNode<?, ?>) node).getType();
+        Object parsed;
+        try {
+            parsed = type.parse(new com.mojang.brigadier.StringReader(Integer.toString(Integer.MAX_VALUE)));
+        } catch (com.mojang.brigadier.exceptions.CommandSyntaxException e) {
+            parsed = null;
+        }
+        check(helper, Integer.valueOf(Integer.MAX_VALUE).equals(parsed), "Amplifier still has a command maximum");
     }
 
     private static void assertHiddenAmplifier(

@@ -279,7 +279,7 @@ public class EnchantmentScalingTests {
         var player = h.makeMockServerPlayerInLevel();
         player.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(Items.DIAMOND_SWORD));
         var source = player.createCommandSourceStack().withPermission(net.minecraft.server.permissions.PermissionSet.ALL_PERMISSIONS).withSuppressedOutput();
-        int result = h.getLevel().getServer().getCommands().getDispatcher().execute("enchant @s minecraft:sharpness 2147483647", source);
+        int result = TestCommands.execute(source, "enchant @s minecraft:sharpness 2147483647");
         check(h, result == 1 && EnchantmentHelper.getItemEnchantmentLevel(enchantment(h, Enchantments.SHARPNESS), player.getMainHandItem()) == Integer.MAX_VALUE,
                 "Command still rejects maximum level");
         h.succeed();
@@ -288,7 +288,7 @@ public class EnchantmentScalingTests {
     @GameTest
     public void largeLuckCannotOverflowLootWeights(GameTestHelper h) {
         var pool = net.minecraft.world.level.storage.loot.LootPool.lootPool()
-                .setRolls(net.minecraft.world.level.storage.loot.providers.number.ConstantValue.exactly(1))
+                .setRolls(net.minecraft.core.Holder.<net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProvider>direct(new net.minecraft.world.level.storage.loot.providers.number.ints.ConstantValue(1)))
                 .add(net.minecraft.world.level.storage.loot.entries.LootItem.lootTableItem(Items.DIAMOND).setQuality(1))
                 .add(net.minecraft.world.level.storage.loot.entries.LootItem.lootTableItem(Items.EMERALD).setQuality(1)).build();
         var params = new net.minecraft.world.level.storage.loot.LootParams.Builder(h.getLevel()).withLuck(Integer.MAX_VALUE)

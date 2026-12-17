@@ -1,7 +1,7 @@
 package com.ravistarr.bettercommands.command;
 
-import com.mojang.brigadier.arguments.BoolArgumentType;
-import com.mojang.brigadier.arguments.DoubleArgumentType;
+import net.minecraft.commands.arguments.BooleanArgument;
+import net.minecraft.commands.arguments.DoubleArgument;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
@@ -49,14 +49,14 @@ final class BetterCommandsAttributeSettingsCommand {
             .executes(BetterCommandsAttributeSettingsCommand::list)
             .then(literal("enabled")
                 .executes(ctx -> setEnabled(ctx, !BetterCommandsConfig.attributes().enabled))
-                .then(argument("value", BoolArgumentType.bool())
-                    .executes(ctx -> setEnabled(ctx, BoolArgumentType.getBool(ctx, "value")))))
-            .then(argument("attribute", ResourceArgument.resource(context, Registries.ATTRIBUTE))
+                .then(argument("value", BooleanArgument.bool())
+                    .executes(ctx -> setEnabled(ctx, BooleanArgument.getBool(ctx, "value")))))
+            .then(argument("attribute", ResourceArgument.resource(Registries.ATTRIBUTE))
                 .executes(BetterCommandsAttributeSettingsCommand::show)
-                .then(literal("min").then(argument("value", DoubleArgumentType.doubleArg())
-                    .executes(ctx -> setBound(ctx, true, DoubleArgumentType.getDouble(ctx, "value")))))
-                .then(literal("max").then(argument("value", DoubleArgumentType.doubleArg())
-                    .executes(ctx -> setBound(ctx, false, DoubleArgumentType.getDouble(ctx, "value")))))
+                .then(literal("min").then(argument("value", DoubleArgument.doubleArg())
+                    .executes(ctx -> setBound(ctx, true, DoubleArgument.getDouble(ctx, "value")))))
+                .then(literal("max").then(argument("value", DoubleArgument.doubleArg())
+                    .executes(ctx -> setBound(ctx, false, DoubleArgument.getDouble(ctx, "value")))))
                 .then(literal("reset").executes(ctx -> reset(ctx, false)))
                 .then(literal("default").executes(ctx -> reset(ctx, true))));
     }

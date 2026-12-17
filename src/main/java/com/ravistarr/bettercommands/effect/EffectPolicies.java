@@ -48,7 +48,8 @@ public final class EffectPolicies {
         entry("minecraft:weaving", EffectPolicy.TRIGGERED),
         entry("minecraft:oozing", EffectPolicy.TRIGGERED),
         entry("minecraft:infested", EffectPolicy.TRIGGERED),
-        entry("minecraft:breath_of_the_nautilus", EffectPolicy.BINARY)
+        entry("minecraft:breath_of_the_nautilus", EffectPolicy.BINARY),
+        entry("minecraft:freezing", EffectPolicy.BINARY)
     );
 
     private EffectPolicies() {

@@ -5,6 +5,9 @@
   "name": "Better Commands Tests",
   "environment": "*",
   "entrypoints": {
+    "main": [
+      "com.ravistarr.bettercommands.TestCommands"
+    ],
     "fabric-gametest": [
       "com.ravistarr.bettercommands.EffectContractTests",
       "com.ravistarr.bettercommands.EffectSafetyTests",
@@ -20,5 +23,7 @@
       "com.ravistarr.bettercommands.EnchantmentClientTests"
     ]
   },
-  "depends": {"bettercommands": "*"}
+  "depends": {
+    "bettercommands": "*"
+  }
 }

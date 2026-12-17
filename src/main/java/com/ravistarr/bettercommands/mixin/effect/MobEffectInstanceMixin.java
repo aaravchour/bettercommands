@@ -23,7 +23,7 @@ public abstract class MobEffectInstanceMixin {
 
     @ModifyArg(
         method = "<init>(Lnet/minecraft/core/Holder;IIZZZLnet/minecraft/world/effect/MobEffectInstance;)V",
-        at = @At(value = "INVOKE", target = "Lnet/minecraft/util/Mth;clamp(III)I"),
+        at = @At(value = "INVOKE", target = "Ljava/lang/Math;clamp(JII)I"),
         index = 2
     )
     private int bettercommands$removeConstructorAmplifierLimit(int originalMaximum) {

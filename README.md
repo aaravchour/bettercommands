@@ -4,7 +4,7 @@
 
 **ravistarr's better commands** combines [Better Enchant Command](#enchantment-features)
 and [Better Effect Command](#effect-features) into a single Fabric mod for
-**Minecraft Java 26.2** (Java 25+, Fabric Loader 0.19.5+, Fabric API 0.160.0+26.2).
+**Minecraft Java 26.4.1** (Java 25+, Fabric Loader 0.20.1+, Fabric API 0.169.5+26.4.1).
 It widens `/enchant`, `/effect give` and `/attribute` far beyond vanilla limits and makes the
 underlying numeric effects behave safely at extreme levels.
 
@@ -17,10 +17,13 @@ Loader refuses to load duplicates on the same classpath. Remove the old
 
 | Minecraft | Loader | Java | Fabric API |
 | --- | --- | --- | --- |
-| 26.2 | Fabric | 25+ | 0.160.0+26.2 |
+| 26.4.1 | Fabric | 25+ | 0.169.5+26.4.1 |
 
-Other Minecraft versions and loaders (the old 1.21.1 / 1.21.11 / 26.1.2 /
-26.2 Forge and NeoForge ports) are **not** part of this merged mod.
+Other Minecraft versions and loaders are **not** supported. Version 1.0.0 targeted 26.2;
+the old 1.21.1 / 1.21.11 / 26.1.2 / 26.2 Forge and NeoForge ports of the original mods are
+not part of this merged mod.
+
+Download it from [Modrinth](https://modrinth.com/mod/better-enchant-command) or CurseForge.
 
 ## Enchantment features
 
@@ -115,7 +118,7 @@ Requires Java 25 (Gradle provisions the toolchain).
 ./gradlew runClientGameTest
 ```
 
-The distributable is `build/libs/bettercommands-26.2-fabric-1.0.0.jar`.
+The distributable is `build/libs/bettercommands-26.4-fabric-2.0.0.jar`.
 Test sources are excluded from the distributable.
 
 Cloth Config is compiled against for the tabbed settings screen but is an
