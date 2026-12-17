@@ -32,8 +32,8 @@ public final class AttributeSettingsScreen extends Screen {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta) {
-        super.extractRenderState(graphics, mouseX, mouseY, delta);
+    public void extractRenderState(GuiGraphicsExtractor graphics) {
+        super.extractRenderState(graphics);
         graphics.centeredText(this.font, this.title, this.width / 2, this.height / 4 - 24, 0xFFFFFFFF);
         graphics.centeredText(this.font, Component.translatable("config.bettercommands.attribute.fallbackHint"),
             this.width / 2, this.height / 4 + 32, 0xFF808080);

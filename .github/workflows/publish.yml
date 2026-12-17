@@ -1,0 +1,69 @@
+name: Publish
+
+# Publishing a GitHub release (tag v<mod_version>, e.g. v2.0.0) builds the mod, runs the tests
+# and uploads the jar to Modrinth and CurseForge, using the release notes as the changelog.
+#
+# One-time setup, in the repository's Settings → Secrets and variables → Actions:
+#   secret   MODRINTH_TOKEN          Modrinth personal access token with "Create versions"
+#   secret   CURSEFORGE_TOKEN        CurseForge API token
+#   variable CURSEFORGE_PROJECT_ID   numeric project ID from the CurseForge project page
+# A platform whose token is not set is skipped.
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 25
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Read versions and check the release tag
+        id: meta
+        env:
+          TAG: ${{ github.event.release.tag_name }}
+        run: |
+          mod_version=$(grep '^mod_version=' gradle.properties | cut -d= -f2)
+          mc_version=$(grep '^minecraft_version=' gradle.properties | cut -d= -f2)
+          if [ "$TAG" != "v$mod_version" ]; then
+            echo "::error::Release tag $TAG does not match mod_version $mod_version (expected v$mod_version)"
+            exit 1
+          fi
+          echo "mod_version=$mod_version" >> "$GITHUB_OUTPUT"
+          echo "mc_version=$mc_version" >> "$GITHUB_OUTPUT"
+
+      - name: Build, unit tests and server game tests
+        run: ./gradlew build --console=plain
+
+      - uses: Kir-Antipov/mc-publish@v3.3
+        with:
+          modrinth-id: idLZenKH
+          modrinth-token: ${{ secrets.MODRINTH_TOKEN }}
+          curseforge-id: ${{ vars.CURSEFORGE_PROJECT_ID }}
+          curseforge-token: ${{ secrets.CURSEFORGE_TOKEN }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+
+          files: |
+            build/libs/!(*-sources).jar
+            build/libs/*-sources.jar
+          name: ravistarr's better commands ${{ steps.meta.outputs.mod_version }} (${{ steps.meta.outputs.mc_version }} Fabric)
+          version: ${{ steps.meta.outputs.mod_version }}+${{ steps.meta.outputs.mc_version }}-fabric
+          version-type: release
+          changelog: ${{ github.event.release.body }}
+
+          loaders: fabric
+          game-versions: ${{ steps.meta.outputs.mc_version }}
+          java: 25
+          dependencies: |
+            fabric-api(required)
+            cloth-config(optional)
+            modmenu(optional)

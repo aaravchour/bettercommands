@@ -1,6 +1,5 @@
 package com.ravistarr.bettercommands;
 
-import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.ravistarr.bettercommands.attribute.AttributeSync;
 import com.ravistarr.bettercommands.config.BetterCommandsConfig;
@@ -82,7 +81,7 @@ public final class AttributeLimitTests {
             .withPermission(PermissionSet.NO_PERMISSIONS).withSuppressedOutput();
         boolean denied = false;
         try {
-            dispatcher(h).execute("bettercommands attribute enabled false", source);
+            TestCommands.execute(source, "bettercommands attribute enabled false");
         } catch (CommandSyntaxException expected) {
             denied = true;
         }
@@ -116,11 +115,7 @@ public final class AttributeLimitTests {
     private static void run(GameTestHelper h, ServerPlayer player, String command) throws CommandSyntaxException {
         CommandSourceStack source = player.createCommandSourceStack()
             .withPermission(PermissionSet.ALL_PERMISSIONS).withSuppressedOutput();
-        dispatcher(h).execute(command, source);
-    }
-
-    private static CommandDispatcher<CommandSourceStack> dispatcher(GameTestHelper h) {
-        return h.getLevel().getServer().getCommands().getDispatcher();
+        TestCommands.execute(source, command);
     }
 
     private static void check(boolean condition, String message) {

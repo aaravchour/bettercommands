@@ -14,7 +14,7 @@ public abstract class LivingEntityMixin {
             "onEffectAdded",
             "onEffectUpdated",
             "getDamageAfterMagicAbsorb",
-            "getCurrentSwingDuration",
+            "getModifiedSwingDuration",
             "getJumpBoostPower",
             "travelInAir"
         },

@@ -50,3 +50,16 @@ shortlist of what to improve next. A new module (say `/give`) should:
 - Cloth Config is optional at runtime: anything that touches its classes must stay
   behind `ClothConfigPresent.available`.
 - Mixin members use the `bettercommands$` prefix.
+
+## Releasing
+
+1. Set `mod_version` in `gradle.properties` and move the changelog's entries under that version.
+2. Merge to `main`, then publish a GitHub release tagged `v<mod_version>` (for example `v2.0.0`),
+   with the changelog entries as its notes.
+3. The **Publish** workflow checks the tag matches `mod_version`, runs the tests, and uploads
+   the jar to Modrinth and CurseForge. It needs the `MODRINTH_TOKEN` and `CURSEFORGE_TOKEN`
+   secrets and the `CURSEFORGE_PROJECT_ID` variable; see the top of
+   `.github/workflows/publish.yml`.
+
+When porting to a new Minecraft version, run `./gradlew runClientGameTest` too, and check every
+mixin still applies: a failed injection stops the game test server at startup.

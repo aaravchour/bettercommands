@@ -1,8 +1,8 @@
 package com.ravistarr.bettercommands.command;
 
-import com.mojang.brigadier.arguments.BoolArgumentType;
-import com.mojang.brigadier.arguments.DoubleArgumentType;
-import com.mojang.brigadier.arguments.IntegerArgumentType;
+import net.minecraft.commands.arguments.BooleanArgument;
+import net.minecraft.commands.arguments.DoubleArgument;
+import net.minecraft.commands.arguments.IntegerArgument;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.tree.CommandNode;
 import com.ravistarr.bettercommands.config.BetterCommandsConfig;
@@ -66,8 +66,8 @@ final class BetterCommandsEnchantSettingsCommand {
                 feedback(ctx.getSource(), name, !current);
                 return 1;
             })
-            .then(argument("value", BoolArgumentType.bool()).executes(ctx -> {
-                boolean value = BoolArgumentType.getBool(ctx, "value");
+            .then(argument("value", BooleanArgument.bool()).executes(ctx -> {
+                boolean value = BooleanArgument.getBool(ctx, "value");
                 setter.accept(BetterCommandsConfig.enchantments(), value);
                 BetterCommandsConfig.get().save();
                 feedback(ctx.getSource(), name, value);
@@ -98,8 +98,8 @@ final class BetterCommandsEnchantSettingsCommand {
                 feedback(ctx.getSource(), name, getter.get(BetterCommandsConfig.enchantments()));
                 return 1;
             })
-            .then(argument("value", IntegerArgumentType.integer(min, max)).executes(ctx -> {
-                int value = IntegerArgumentType.getInteger(ctx, "value");
+            .then(argument("value", IntegerArgument.integer(min, max)).executes(ctx -> {
+                int value = IntegerArgument.getInteger(ctx, "value");
                 BetterCommandsConfig.Enchantments config = BetterCommandsConfig.enchantments();
                 setter.accept(config, value);
                 BetterCommandsConfig.get().save();
@@ -122,8 +122,8 @@ final class BetterCommandsEnchantSettingsCommand {
                 feedback(ctx.getSource(), name, getter.get(BetterCommandsConfig.enchantments()));
                 return 1;
             })
-            .then(argument("value", DoubleArgumentType.doubleArg(min, max)).executes(ctx -> {
-                double value = DoubleArgumentType.getDouble(ctx, "value");
+            .then(argument("value", DoubleArgument.doubleArg(min, max)).executes(ctx -> {
+                double value = DoubleArgument.getDouble(ctx, "value");
                 BetterCommandsConfig.Enchantments config = BetterCommandsConfig.enchantments();
                 setter.accept(config, value);
                 BetterCommandsConfig.get().save();

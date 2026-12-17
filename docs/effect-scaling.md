@@ -10,7 +10,7 @@ This keeps `/effect ... 2147483647` truthful while preventing wrapped shifts,
 negative multiplications, non-finite motion, or work proportional to an
 attacker-controlled integer.
 
-## Complete 26.2 vanilla policy table
+## Complete 26.4.1 vanilla policy table
 
 | Effect | Policy | Effective behavior at high levels |
 | --- | --- | --- |
@@ -54,6 +54,7 @@ attacker-controlled integer.
 | Oozing | Triggered | One fixed gamerule-bounded vanilla slime trigger; amplifier never multiplies spawns. |
 | Infested | Triggered | One fixed chance/count roll per hurt event; amplifier never multiplies spawns. |
 | Breath of the Nautilus | Binary | Presence controls air behavior; callback amplifier is zero. |
+| Freezing | Binary | New in 26.4. Presence freezes the entity each tick and raises freeze damage to 1.5; vanilla never reads its amplifier. |
 
 The server GameTest suite enumerates the live registry and fails if any
 Minecraft effect is absent from this table.

@@ -13,20 +13,19 @@ public final class BetterCommandsCommandTests {
         CommandSourceStack source = player.createCommandSourceStack()
             .withPermission(net.minecraft.server.permissions.PermissionSet.ALL_PERMISSIONS)
             .withSuppressedOutput();
-        var dispatcher = h.getLevel().getServer().getCommands().getDispatcher();
         BetterCommandsConfig.Enchantments config = BetterCommandsConfig.enchantments();
         int originalRadius = config.maxEffectRadius;
 
-        check(h, dispatcher.execute("bettercommands enchant maxEffectRadius", source) == 1, "Read command failed");
+        check(h, TestCommands.execute(source, "bettercommands enchant maxEffectRadius") == 1, "Read command failed");
 
-        check(h, dispatcher.execute("bettercommands enchant maxEffectRadius 128", source) == 1, "Set command failed");
+        check(h, TestCommands.execute(source, "bettercommands enchant maxEffectRadius 128") == 1, "Set command failed");
         check(h, config.effectRadiusLimit() == 128, "Config value not applied after set");
 
-        check(h, dispatcher.execute("bettercommands enchant removeAnvilCostLimit", source) == 1, "Toggle command failed");
+        check(h, TestCommands.execute(source, "bettercommands enchant removeAnvilCostLimit") == 1, "Toggle command failed");
         check(h, config.removeAnvilCostLimit, "Toggle did not flip value");
         config.removeAnvilCostLimit = false;
 
-        dispatcher.execute("bettercommands enchant maxEffectRadius " + originalRadius, source);
+        TestCommands.execute(source, "bettercommands enchant maxEffectRadius " + originalRadius);
         check(h, config.effectRadiusLimit() == Math.clamp(originalRadius, 16, 256), "Restore failed");
         h.succeed();
     }
