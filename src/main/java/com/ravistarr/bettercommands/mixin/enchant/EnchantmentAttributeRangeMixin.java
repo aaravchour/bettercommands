@@ -11,7 +11,7 @@ import java.util.Set;
 
 /** Extend numeric attributes only when an enchantment is actually contributing. */
 @Mixin(AttributeInstance.class)
-public abstract class RangedAttributeMixin {
+public abstract class EnchantmentAttributeRangeMixin {
     @Shadow public abstract Set<AttributeModifier> getModifiers();
 
     @WrapOperation(method = "calculateValue", at = @At(value = "INVOKE",

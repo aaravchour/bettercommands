@@ -22,7 +22,9 @@ Everything lives under `com.ravistarr.bettercommands`:
 | `config` | `BetterCommandsConfig` (`config/bettercommands.json`) and the settings screens |
 | `effect` | `/effect` scaling policies and math |
 | `enchant` | `/enchant` scaling math |
-| `mixin.effect`, `mixin.enchant` | Mixins, one subpackage per command module |
+| `attribute` | `/attribute` limits and the server-to-client sync |
+| `client` | Client entrypoint (receives synced limits) |
+| `mixin.effect`, `mixin.enchant`, `mixin.attribute` | Mixins, one subpackage per command module |
 | `util` | Helpers shared by modules (numeral formatting) |
 
 All mixins are registered in `src/main/resources/bettercommands.mixins.json`.

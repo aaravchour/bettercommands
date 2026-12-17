@@ -88,11 +88,31 @@ public class EnchantmentScalingTests {
                 new LevelBasedValue.LevelsSquared(1), AttributeModifier.Operation.ADD_VALUE);
         efficiency.addTransientModifier(effect.getModifier(100000, EquipmentSlot.MAINHAND));
         check(h, efficiency.getValue() > 1e9, "Modded standard effect still capped");
-        var armor = new AttributeInstance(Attributes.ARMOR, a -> {});
         var armorEffect = new EnchantmentAttributeEffect(Identifier.parse("test:armor"), Attributes.ARMOR,
                 LevelBasedValue.perLevel(100), AttributeModifier.Operation.ADD_VALUE);
-        armor.addTransientModifier(armorEffect.getModifier(100, EquipmentSlot.CHEST));
-        check(h, armor.getValue() == 30, "Unrelated armor range changed");
+        // The enchantment module alone must not widen armor; caps belong to the /attribute module.
+        var attributeSettings = com.ravistarr.bettercommands.config.BetterCommandsConfig.attributes();
+        boolean attributeLimitsWereOn = attributeSettings.enabled;
+        var server = h.getLevel().getServer();
+        try {
+            attributeSettings.enabled = false;
+            com.ravistarr.bettercommands.attribute.AttributeSync.apply(server);
+            var armor = new AttributeInstance(Attributes.ARMOR, a -> {});
+            armor.addTransientModifier(armorEffect.getModifier(100, EquipmentSlot.CHEST));
+            check(h, armor.getValue() == 30, "Enchantments changed the vanilla armor range");
+
+            attributeSettings.enabled = true;
+            com.ravistarr.bettercommands.attribute.AttributeSync.apply(server);
+            var limited = new AttributeInstance(Attributes.ARMOR, a -> {});
+            limited.addTransientModifier(armorEffect.getModifier(100, EquipmentSlot.CHEST));
+            var range = com.ravistarr.bettercommands.attribute.AttributeLimits.serverLimitsById()
+                    .get(Identifier.withDefaultNamespace("armor"));
+            check(h, range == null ? limited.getValue() == 30 : limited.getValue() == range.max(),
+                    "Armor did not follow the /attribute limit");
+        } finally {
+            attributeSettings.enabled = attributeLimitsWereOn;
+            com.ravistarr.bettercommands.attribute.AttributeSync.apply(server);
+        }
         h.succeed();
     }
 

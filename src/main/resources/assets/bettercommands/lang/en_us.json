@@ -13,5 +13,11 @@
   "config.bettercommands.enchant.maxEnchantedDrops": "Max Enchanted Drops",
   "config.bettercommands.enchant.maxMovementMultiplier": "Max Movement Multiplier",
   "config.bettercommands.enchant.maxEnchantmentImpulse": "Max Enchantment Impulse",
-  "config.bettercommands.enchant.budgetHint": "Workload budgets: install Cloth Config or use /bettercommands enchant"
+  "config.bettercommands.enchant.budgetHint": "Workload budgets: install Cloth Config or use /bettercommands enchant",
+  "config.bettercommands.tab.attributes": "Attributes",
+  "config.bettercommands.attribute.enabled": "Lift /attribute Limits",
+  "config.bettercommands.attribute.min": "%s: Minimum",
+  "config.bettercommands.attribute.max": "%s: Maximum",
+  "config.bettercommands.attribute.hint": "Ranges replace vanilla's attribute caps. On a server, the server's settings apply; other attributes: /bettercommands attribute",
+  "config.bettercommands.attribute.fallbackHint": "Ranges: install Cloth Config or use /bettercommands attribute"
 }

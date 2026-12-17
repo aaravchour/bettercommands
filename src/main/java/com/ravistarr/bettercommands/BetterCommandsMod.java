@@ -1,5 +1,6 @@
 package com.ravistarr.bettercommands;
 
+import com.ravistarr.bettercommands.attribute.AttributeSync;
 import com.ravistarr.bettercommands.command.BetterCommandsCommand;
 import net.fabricmc.api.ModInitializer;
 import org.slf4j.Logger;
@@ -18,7 +19,8 @@ public final class BetterCommandsMod implements ModInitializer {
 
     @Override
     public void onInitialize() {
+        AttributeSync.register();
         BetterCommandsCommand.register();
-        LOGGER.info("Loaded: /enchant levels and /effect amplifiers up to 2,147,483,647");
+        LOGGER.info("Loaded: /enchant, /effect and /attribute improvements");
     }
 }

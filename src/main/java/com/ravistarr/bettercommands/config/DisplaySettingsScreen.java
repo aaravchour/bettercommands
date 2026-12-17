@@ -43,7 +43,7 @@ public final class DisplaySettingsScreen extends Screen {
 
     @Override
     public void onClose() {
-        config.save();
+        ConfigApplier.saveAndApply();
         this.minecraft.gui.setScreen(parent);
     }
 
