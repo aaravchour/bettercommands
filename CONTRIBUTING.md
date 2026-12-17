@@ -1,0 +1,50 @@
+# Contributing
+
+Thanks for helping improve ravistarr's better commands.
+
+## Setup
+
+You need Java 25 (Gradle provisions the toolchain if it's missing).
+
+```sh
+./gradlew build              # compile, unit tests, server game tests, jars
+./gradlew runClientGameTest  # client game tests (opens a game window)
+./gradlew runClient          # play with the mod in a dev client
+```
+
+## Layout
+
+Everything lives under `com.ravistarr.bettercommands`:
+
+| Package | What's in it |
+| --- | --- |
+| `command` | The `/bettercommands` settings command tree |
+| `config` | `BetterCommandsConfig` (`config/bettercommands.json`) and the settings screens |
+| `effect` | `/effect` scaling policies and math |
+| `enchant` | `/enchant` scaling math |
+| `mixin.effect`, `mixin.enchant` | Mixins, one subpackage per command module |
+| `util` | Helpers shared by modules (numeral formatting) |
+
+All mixins are registered in `src/main/resources/bettercommands.mixins.json`.
+
+## Adding a command module
+
+`docs/command-audit.md` lists every vanilla command, its limits, and a ranked
+shortlist of what to improve next. A new module (say `/give`) should:
+
+1. Put its logic in a new package (`give/`) and its mixins in `mixin/give/`.
+2. Add a settings section to `BetterCommandsConfig` if it needs any, plus a tab in
+   `BetterCommandsConfigScreen` and nodes under `/bettercommands <module> ...`.
+3. Keep every lifted limit bounded by a documented budget, so one command can't
+   freeze a server or a client.
+4. Add server game tests under `src/gametest`, register them in
+   `src/gametest/resources/fabric.mod.json`, and document the behavior in `docs/`.
+
+## Rules worth knowing
+
+- Never rename strings that are saved into worlds. They're marked "legacy" in the
+  code (`bettereffectcommand` attribute IDs, `bettereffectcommand_trial_omen_amplifier`,
+  `betterenchantcommand:piercing`).
+- Cloth Config is optional at runtime: anything that touches its classes must stay
+  behind `ClothConfigPresent.available`.
+- Mixin members use the `bettercommands$` prefix.

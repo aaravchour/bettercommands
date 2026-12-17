@@ -1,0 +1,22 @@
+name: Command improvement request
+description: Ask for a vanilla command's limits to be lifted or made configurable.
+labels: [enhancement]
+body:
+  - type: input
+    id: command
+    attributes:
+      label: Command
+      placeholder: /give
+    validations:
+      required: true
+  - type: textarea
+    id: limit
+    attributes:
+      label: The limit you hit
+      description: Check docs/command-audit.md first — it may already list the exact limit and what lifting it costs.
+    validations:
+      required: true
+  - type: textarea
+    id: usecase
+    attributes:
+      label: What you want to do with it

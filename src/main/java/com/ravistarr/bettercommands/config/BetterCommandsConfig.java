@@ -1,0 +1,177 @@
+package com.ravistarr.bettercommands.config;
+
+import com.google.gson.Gson;
+import com.google.gson.GsonBuilder;
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
+import com.ravistarr.bettercommands.BetterCommandsMod;
+import net.fabricmc.loader.api.FabricLoader;
+
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.StandardCopyOption;
+import java.util.ArrayList;
+import java.util.List;
+
+/**
+ * The mod's single settings file, {@code config/bettercommands.json}.
+ *
+ * <p>On first load, settings from the two pre-merge files
+ * ({@code bettereffectcommand.json} and {@code betterenchantcommand.json}) are
+ * carried over and those files are renamed with a {@code .migrated} suffix.
+ */
+public final class BetterCommandsConfig {
+    static final String FILE_NAME = "bettercommands.json";
+    static final String LEGACY_EFFECT_FILE = "bettereffectcommand.json";
+    static final String LEGACY_ENCHANT_FILE = "betterenchantcommand.json";
+    static final String MIGRATED_SUFFIX = ".migrated";
+
+    private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
+    private static BetterCommandsConfig instance;
+
+    /** How enchantment levels and effect amplifiers are written in tooltips and the HUD. */
+    public NumeralStyle numeralStyle = NumeralStyle.ROMAN;
+    public Enchantments enchantments = new Enchantments();
+
+    /** Settings for the {@code /enchant} module. Limits are workload budgets, not caps on stored levels. */
+    public static final class Enchantments {
+        public boolean removeAnvilCostLimit = false;
+        public boolean forceEnchantAnyItem = true;
+        public int maxEffectRadius = 64;
+        public int maxProjectiles = 257;
+        public int maxEnchantedDrops = 4096;
+        public double maxMovementMultiplier = 16;
+        public double maxEnchantmentImpulse = 64;
+        /** Extra modded numeric attributes to extend; probabilities should not be listed. */
+        public List<String> additionalNumericAttributes = new ArrayList<>();
+
+        public int effectRadiusLimit() { return Math.clamp(maxEffectRadius, 16, 256); }
+        public int projectileLimit() { return Math.clamp(maxProjectiles, 3, 4096); }
+        public int enchantedDropLimit() { return Math.clamp(maxEnchantedDrops, 64, 65536); }
+        public double movementLimit() { return Double.isFinite(maxMovementMultiplier) ? Math.clamp(maxMovementMultiplier, 1, 64) : 16; }
+        public double impulseLimit() { return Double.isFinite(maxEnchantmentImpulse) ? Math.clamp(maxEnchantmentImpulse, 4, 256) : 64; }
+    }
+
+    public static synchronized BetterCommandsConfig get() {
+        if (instance == null) {
+            instance = loadOrMigrate(FabricLoader.getInstance().getConfigDir());
+        }
+        return instance;
+    }
+
+    public static Enchantments enchantments() {
+        return get().enchantments;
+    }
+
+    public NumeralStyle numeralStyle() {
+        return numeralStyle == null ? NumeralStyle.ROMAN : numeralStyle;
+    }
+
+    public synchronized void save() {
+        save(FabricLoader.getInstance().getConfigDir().resolve(FILE_NAME));
+    }
+
+    synchronized void save(Path path) {
+        sanitize();
+        try {
+            Files.createDirectories(path.getParent());
+            Files.writeString(path, GSON.toJson(this));
+        } catch (IOException exception) {
+            BetterCommandsMod.LOGGER.error("Unable to save {}", path, exception);
+        }
+    }
+
+    void sanitize() {
+        numeralStyle = numeralStyle();
+        if (enchantments == null) {
+            enchantments = new Enchantments();
+        }
+        if (enchantments.additionalNumericAttributes == null) {
+            enchantments.additionalNumericAttributes = new ArrayList<>();
+        }
+    }
+
+    /** Loads {@code bettercommands.json}, or builds it from the legacy files on first run. */
+    static BetterCommandsConfig loadOrMigrate(Path directory) {
+        Path path = directory.resolve(FILE_NAME);
+        if (Files.exists(path)) {
+            return load(path);
+        }
+        BetterCommandsConfig config = migrate(directory);
+        config.save(path);
+        return config;
+    }
+
+    static BetterCommandsConfig load(Path path) {
+        try {
+            BetterCommandsConfig loaded = GSON.fromJson(Files.readString(path), BetterCommandsConfig.class);
+            if (loaded != null) {
+                loaded.sanitize();
+                return loaded;
+            }
+        } catch (Exception exception) {
+            BetterCommandsMod.LOGGER.warn("Unable to read {}; using defaults", path, exception);
+        }
+        BetterCommandsConfig defaults = new BetterCommandsConfig();
+        defaults.sanitize();
+        return defaults;
+    }
+
+    private static BetterCommandsConfig migrate(Path directory) {
+        BetterCommandsConfig config = new BetterCommandsConfig();
+        Path enchantFile = directory.resolve(LEGACY_ENCHANT_FILE);
+        Path effectFile = directory.resolve(LEGACY_EFFECT_FILE);
+
+        JsonObject enchant = readLegacy(enchantFile);
+        if (enchant != null) {
+            Enchantments migrated = GSON.fromJson(enchant, Enchantments.class);
+            if (migrated != null) {
+                config.enchantments = migrated;
+            }
+            if (enchant.has("useArabicNumerals") && enchant.get("useArabicNumerals").getAsBoolean()) {
+                config.numeralStyle = NumeralStyle.ARABIC;
+            }
+        }
+
+        // The effect module owned the numeral setting first, so it wins when both files exist.
+        JsonObject effect = readLegacy(effectFile);
+        if (effect != null && effect.has("numeralStyle")) {
+            try {
+                config.numeralStyle = NumeralStyle.valueOf(effect.get("numeralStyle").getAsString());
+            } catch (RuntimeException ignored) {
+                // Unknown value: keep what the enchant file or the default gave.
+            }
+        }
+
+        retire(enchantFile, enchant != null);
+        retire(effectFile, effect != null);
+        config.sanitize();
+        return config;
+    }
+
+    private static JsonObject readLegacy(Path file) {
+        if (!Files.exists(file)) {
+            return null;
+        }
+        try {
+            JsonObject object = JsonParser.parseString(Files.readString(file)).getAsJsonObject();
+            BetterCommandsMod.LOGGER.info("Migrating settings from {}", file.getFileName());
+            return object;
+        } catch (Exception exception) {
+            BetterCommandsMod.LOGGER.warn("Ignoring unreadable legacy config {}", file, exception);
+            return null;
+        }
+    }
+
+    private static void retire(Path file, boolean migrated) {
+        if (!migrated) {
+            return;
+        }
+        try {
+            Files.move(file, file.resolveSibling(file.getFileName() + MIGRATED_SUFFIX), StandardCopyOption.REPLACE_EXISTING);
+        } catch (IOException exception) {
+            BetterCommandsMod.LOGGER.warn("Unable to rename legacy config {}", file, exception);
+        }
+    }
+}
