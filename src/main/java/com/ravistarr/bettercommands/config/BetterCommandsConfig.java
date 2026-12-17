@@ -5,6 +5,7 @@ import com.google.gson.GsonBuilder;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import com.ravistarr.bettercommands.BetterCommandsMod;
+import com.ravistarr.bettercommands.attribute.AttributeLimits;
 import net.fabricmc.loader.api.FabricLoader;
 
 import java.io.IOException;
@@ -12,7 +13,9 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.StandardCopyOption;
 import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 
 /**
  * The mod's single settings file, {@code config/bettercommands.json}.
@@ -33,6 +36,36 @@ public final class BetterCommandsConfig {
     /** How enchantment levels and effect amplifiers are written in tooltips and the HUD. */
     public NumeralStyle numeralStyle = NumeralStyle.ROMAN;
     public Enchantments enchantments = new Enchantments();
+    public AttributeSettings attributes = new AttributeSettings();
+
+    /**
+     * Settings for {@code /attribute}: per-attribute ranges that replace vanilla's caps.
+     * A missing min or max keeps vanilla's bound. Values are kept within hard safety ceilings.
+     */
+    public static final class AttributeSettings {
+        public boolean enabled = true;
+        public Map<String, Limit> limits = defaultLimits();
+
+        public static Map<String, Limit> defaultLimits() {
+            Map<String, Limit> map = new LinkedHashMap<>();
+            AttributeLimits.PRESETS.forEach((id, preset) ->
+                map.put(id.toString(), new Limit(preset.defaults().min(), preset.defaults().max())));
+            return map;
+        }
+    }
+
+    public static final class Limit {
+        public Double min;
+        public Double max;
+
+        public Limit() {
+        }
+
+        public Limit(Double min, Double max) {
+            this.min = min;
+            this.max = max;
+        }
+    }
 
     /** Settings for the {@code /enchant} module. Limits are workload budgets, not caps on stored levels. */
     public static final class Enchantments {
@@ -64,6 +97,10 @@ public final class BetterCommandsConfig {
         return get().enchantments;
     }
 
+    public static AttributeSettings attributes() {
+        return get().attributes;
+    }
+
     public NumeralStyle numeralStyle() {
         return numeralStyle == null ? NumeralStyle.ROMAN : numeralStyle;
     }
@@ -89,6 +126,12 @@ public final class BetterCommandsConfig {
         }
         if (enchantments.additionalNumericAttributes == null) {
             enchantments.additionalNumericAttributes = new ArrayList<>();
+        }
+        if (attributes == null) {
+            attributes = new AttributeSettings();
+        }
+        if (attributes.limits == null) {
+            attributes.limits = AttributeSettings.defaultLimits();
         }
     }
 

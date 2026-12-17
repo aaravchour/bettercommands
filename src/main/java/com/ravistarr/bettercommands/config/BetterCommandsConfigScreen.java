@@ -3,6 +3,7 @@ package com.ravistarr.bettercommands.config;
 import me.shedaniel.clothconfig2.api.ConfigBuilder;
 import me.shedaniel.clothconfig2.api.ConfigCategory;
 import me.shedaniel.clothconfig2.api.ConfigEntryBuilder;
+import com.ravistarr.bettercommands.attribute.AttributeLimits;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 
@@ -10,6 +11,7 @@ import net.minecraft.network.chat.Component;
 public final class BetterCommandsConfigScreen {
     public static final String DISPLAY_TAB_KEY = "config.bettercommands.tab.display";
     public static final String ENCHANTMENT_TAB_KEY = "config.bettercommands.tab.enchantments";
+    public static final String ATTRIBUTE_TAB_KEY = "config.bettercommands.tab.attributes";
 
     private BetterCommandsConfigScreen() {
     }
@@ -28,7 +30,7 @@ public final class BetterCommandsConfigScreen {
             .setParentScreen(parent)
             .setTitle(Component.translatable("config.bettercommands.title"))
             .setDoesConfirmSave(false)
-            .setSavingRunnable(config::save);
+            .setSavingRunnable(ConfigApplier::saveAndApply);
         ConfigEntryBuilder entry = builder.entryBuilder();
 
         ConfigCategory display = builder.getOrCreateCategory(Component.translatable(DISPLAY_TAB_KEY));
@@ -67,6 +69,33 @@ public final class BetterCommandsConfigScreen {
             .setMin(4).setMax(256).setDefaultValue(64)
             .setSaveConsumer(value -> enchant.maxEnchantmentImpulse = value)
             .build());
+
+        BetterCommandsConfig.AttributeSettings attributeSettings = config.attributes;
+        ConfigCategory attributes = builder.getOrCreateCategory(Component.translatable(ATTRIBUTE_TAB_KEY));
+        attributes.addEntry(entry.startTextDescription(label("attribute.hint")).build());
+        attributes.addEntry(entry.startBooleanToggle(label("attribute.enabled"), attributeSettings.enabled)
+            .setDefaultValue(true)
+            .setSaveConsumer(value -> attributeSettings.enabled = value)
+            .build());
+        AttributeLimits.PRESETS.forEach((id, preset) -> {
+            BetterCommandsConfig.Limit limit = attributeSettings.limits
+                .computeIfAbsent(id.toString(), key -> new BetterCommandsConfig.Limit());
+            Component name = Component.translatable("attribute.name." + id.getPath());
+            if (id.getPath().equals("scale")) {
+                attributes.addEntry(entry.startDoubleField(Component.translatable("config.bettercommands.attribute.min", name),
+                        limit.min != null ? limit.min : preset.defaults().min())
+                    .setMin(preset.ceiling().min()).setMax(preset.ceiling().max())
+                    .setDefaultValue(preset.defaults().min())
+                    .setSaveConsumer(value -> limit.min = value)
+                    .build());
+            }
+            attributes.addEntry(entry.startDoubleField(Component.translatable("config.bettercommands.attribute.max", name),
+                    limit.max != null ? limit.max : preset.defaults().max())
+                .setMin(preset.ceiling().min()).setMax(preset.ceiling().max())
+                .setDefaultValue(preset.defaults().max())
+                .setSaveConsumer(value -> limit.max = value)
+                .build());
+        });
 
         return builder.build();
     }

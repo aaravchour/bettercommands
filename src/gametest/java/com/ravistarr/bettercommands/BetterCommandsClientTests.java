@@ -1,5 +1,6 @@
 package com.ravistarr.bettercommands;
 
+import com.ravistarr.bettercommands.config.AttributeSettingsScreen;
 import com.ravistarr.bettercommands.config.BetterCommandsConfigScreen;
 import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
 import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
@@ -10,9 +11,13 @@ public final class BetterCommandsClientTests implements FabricClientGameTest {
     public void runTest(ClientGameTestContext context) {
         try (var world = context.worldBuilder().create()) {
             // Dev runtime includes Cloth Config, so the unified screen opens the tabbed Cloth UI.
+            // Building it constructs every tab, Attributes included, so a broken entry fails here.
             context.setScreen(() -> BetterCommandsConfigScreen.of(null));
             context.waitForScreen(Screen.class);
             context.takeScreenshot("bettercommands-settings-cloth");
+            context.setScreen(() -> new AttributeSettingsScreen(null));
+            context.waitForScreen(AttributeSettingsScreen.class);
+            context.takeScreenshot("bettercommands-attributes-fallback");
             context.setScreen(() -> null);
             context.waitForScreen(null);
         }

@@ -3,12 +3,14 @@
   "id": "bettercommands",
   "version": "${version}",
   "name": "ravistarr's better commands",
-  "description": "Extended enchantment levels and status-effect amplifiers, safe gameplay scaling, and configurable settings in one mod.",
+  "description": "Extended enchantment levels, status-effect amplifiers and attribute limits, with safe gameplay scaling and configurable settings in one mod.",
   "authors": ["ravistarr"],
   "license": "GPL-3.0-only",
+  "icon": "assets/bettercommands/icon.png",
   "environment": "*",
   "entrypoints": {
     "main": ["com.ravistarr.bettercommands.BetterCommandsMod"],
+    "client": ["com.ravistarr.bettercommands.client.BetterCommandsClient"],
     "modmenu": ["com.ravistarr.bettercommands.config.BetterCommandsModMenuIntegration"]
   },
   "mixins": ["bettercommands.mixins.json"],

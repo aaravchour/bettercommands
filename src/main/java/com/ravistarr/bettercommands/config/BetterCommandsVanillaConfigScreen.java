@@ -34,6 +34,9 @@ public final class BetterCommandsVanillaConfigScreen extends Screen {
         this.addRenderableWidget(Button.builder(tabLabel(BetterCommandsConfigScreen.ENCHANTMENT_TAB_KEY), button ->
             openTab(new EnchantmentSettingsScreen(this)))
             .bounds(x, y + TAB_HEIGHT + TAB_SPACING, 200, TAB_HEIGHT).build());
+        this.addRenderableWidget(Button.builder(tabLabel(BetterCommandsConfigScreen.ATTRIBUTE_TAB_KEY), button ->
+            openTab(new AttributeSettingsScreen(this)))
+            .bounds(x, y + 2 * (TAB_HEIGHT + TAB_SPACING), 200, TAB_HEIGHT).build());
         this.addRenderableWidget(Button.builder(CommonComponents.GUI_DONE, button -> onClose())
             .bounds(x, this.height - 28, 200, TAB_HEIGHT).build());
     }
@@ -49,13 +52,13 @@ public final class BetterCommandsVanillaConfigScreen extends Screen {
         graphics.centeredText(this.font, this.title, this.width / 2, this.height / 4 - 24, 0xFFFFFFFF);
         graphics.centeredText(this.font,
             Component.translatable("config.bettercommands.fallback_hint"),
-            this.width / 2, this.height / 4 + 56, 0xFF808080);
+            this.width / 2, this.height / 4 + 80, 0xFF808080);
     }
 
     @Override
     public void onClose() {
         if (this.activeTab != this) {
-            BetterCommandsConfig.get().save();
+            ConfigApplier.saveAndApply();
         }
         this.minecraft.gui.setScreen(parent);
     }

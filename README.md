@@ -1,9 +1,11 @@
+<img src="docs/logo.png" alt="Pixel-art command block with a green upgrade arrow" width="128" align="right">
+
 # ravistarr's better commands
 
 **ravistarr's better commands** combines [Better Enchant Command](#enchantment-features)
 and [Better Effect Command](#effect-features) into a single Fabric mod for
 **Minecraft Java 26.2** (Java 25+, Fabric Loader 0.19.5+, Fabric API 0.160.0+26.2).
-It widens `/enchant` and `/effect give` far beyond vanilla limits and makes the
+It widens `/enchant`, `/effect give` and `/attribute` far beyond vanilla limits and makes the
 underlying numeric effects behave safely at extreme levels.
 
 This is the merged successor of two separate projects. **Do not install it
@@ -54,11 +56,22 @@ Other Minecraft versions and loaders (the old 1.21.1 / 1.21.11 / 26.1.2 /
 - Gameplay and reward limits are fixed in the jar so client prediction and
   server enforcement always agree.
 
+## Attribute features
+
+- `/attribute` goes past vanilla's fixed caps: max health up to 1,000,000 (was 1024),
+  attack damage up to 1,000,000 (was 2048), scale from 0.01 to 64 (was 0.0625 to 16),
+  step height, jump strength, knockback, armor, and block/entity reach up to 256 (was 64).
+- Every range is configurable per attribute, modded attributes included, within hard safety
+  ceilings. Fractions and probabilities such as knockback resistance stay locked.
+- The server sends its ranges to clients with the mod, so movement, reach and hitboxes don't
+  rubber-band. Full table, commands and multiplayer notes:
+  [`docs/attribute-limits.md`](docs/attribute-limits.md).
+
 ## Configuration
 
 All settings are in **one screen** (Mod Menu → *ravistarr's better commands*) with
 a tab per section: **Display** (numeral style for enchantment levels and effect
-amplifiers) and **Enchantments**. If
+amplifiers), **Enchantments** and **Attributes**. If
 [Cloth Config](https://modrinth.com/project/cloth-config) is installed it
 provides the tabbed interface (recommended, optional); without it the mod falls
 back to a plain screen with a button per section.
@@ -81,10 +94,13 @@ The enchantment module's settings can also be changed from the server with
 | `/bettercommands enchant maxMovementMultiplier <value>` | 1–64 | Movement/sneak/water attribute cap. |
 | `/bettercommands enchant maxEnchantmentImpulse <value>` | 4–256 | Knockback/Riptide/Lunge/Wind Burst cap. |
 
-Running a setting name alone shows its current value; toggles flip when run
+Attribute ranges are managed with `/bettercommands attribute ...`; see
+[`docs/attribute-limits.md`](docs/attribute-limits.md#commands).
+
+All `/bettercommands` commands need operator permission (level 2, the same as vanilla
+`/attribute`). Running a setting name alone shows its current value; toggles flip when run
 without an argument. Changes persist to `config/bettercommands.json`
-immediately. These commands follow normal server permission rules, so they
-work from the console, command blocks, and `/execute` for operators.
+immediately. They work from the console, command blocks, and `/execute`.
 
 Numeral style is a client display setting, so it lives in the Display tab only.
 The effect module's gameplay limits are fixed in the jar (see above).
@@ -95,7 +111,7 @@ Requires Java 25 (Gradle provisions the toolchain).
 
 ```sh
 ./gradlew build            # compile, unit tests, production + sources jars
-./gradlew runGameTest      # server GameTests (42 tests; also run by build)
+./gradlew runGameTest      # server GameTests (46 tests; also run by build)
 ./gradlew runClientGameTest
 ```
 
@@ -108,10 +124,10 @@ play without it and use the plain fallback screen.
 
 ## Roadmap: improving every command
 
-`/enchant` and `/effect` are done. [`docs/command-audit.md`](docs/command-audit.md)
+`/enchant`, `/effect` and `/attribute` are done. [`docs/command-audit.md`](docs/command-audit.md)
 lists every vanilla command with its exact limits (read from the 26.2 jar),
 what lifting each one would cost, and a ranked shortlist of what's next
-(`/attribute`, `/give`, `/execute if blocks`, `/locate`, `/forceload`, ...).
+(`/give`, `/execute if blocks`, `/locate`, `/forceload`, ...).
 Requests and pull requests are welcome; see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Credits

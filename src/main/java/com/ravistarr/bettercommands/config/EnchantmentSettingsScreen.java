@@ -45,7 +45,7 @@ public final class EnchantmentSettingsScreen extends Screen {
 
     @Override
     public void onClose() {
-        BetterCommandsConfig.get().save();
+        ConfigApplier.saveAndApply();
         this.minecraft.gui.setScreen(parent);
     }
 }
