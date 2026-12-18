@@ -1,6 +1,6 @@
 # Changelog
 
-## 2.1.0 (unreleased)
+## 2.1.0 (2026-12-18)
 
 ### Added
 - **`/give` module** (see `docs/give.md`):
@@ -37,7 +37,7 @@
   - `/kill` on other players or many entities, and very big `/fill`, ask to be run again first.
   - An Easier Commands settings tab and `/bettercommands usability ...` settings commands.
 
-## 2.0.0 (unreleased)
+## 2.0.0 (2026-12-18)
 
 ### Changed
 - **Now targets Minecraft 26.4.1** (Fabric Loader 0.20.1+, Fabric API 0.169.5+26.4.1).

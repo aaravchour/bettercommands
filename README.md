@@ -40,6 +40,7 @@ host this merged mod.
 
 | Mod version | Minecraft | Loader | Java | Fabric API |
 | --- | --- | --- | --- | --- |
+| 2.1.0 | 26.4.1 | Fabric 0.20.1+ | 25+ | 0.169.5+26.4.1 |
 | 2.0.0 | 26.4.1 | Fabric 0.20.1+ | 25+ | 0.169.5+26.4.1 |
 | 1.0.0 | 26.2 | Fabric 0.19.5+ | 25+ | 0.160.0+26.2 |
 
@@ -184,7 +185,7 @@ Requires Java 25 (Gradle provisions the toolchain).
 ./gradlew runClientGameTest
 ```
 
-The distributable is `build/libs/bettercommands-26.4-fabric-2.0.0.jar`.
+The distributable is `build/libs/bettercommands-26.4-fabric-2.1.0.jar`.
 Test sources are excluded from the distributable.
 
 Cloth Config is compiled against for the tabbed settings screen but is an
