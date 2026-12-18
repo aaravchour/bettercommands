@@ -10,7 +10,7 @@ and [Better Effect Command](#effect-features) into a single Fabric mod for
 **Minecraft Java 26.4.1** (Java 25+, Fabric Loader 0.20.1+, Fabric API 0.169.5+26.4.1).
 It widens `/enchant`, `/effect give` and `/attribute` far beyond vanilla limits, makes the
 underlying numeric effects behave safely at extreme levels, makes `/give` far easier to use,
-and gives `/execute` new conditions.
+gives `/execute` new conditions, and lets `/locate` search farther without freezing the server.
 
 This is the merged successor of two separate projects. **Do not install it
 alongside either original mod** — the mod declares `breaks` entries so Fabric
@@ -111,11 +111,19 @@ merged mod.
 - `execute if gamerule keep_inventory true run ...` checks a game rule.
 - All of these work with `unless` too. Details: [`docs/execute.md`](docs/execute.md).
 
+## Locate features
+
+- Search farther for one search: `/locate biome mushroom_fields 20000`. The server sets the
+  maximum, and the default ranges are configurable too.
+- Biome searches typed by players run in the background, so the server doesn't freeze.
+- Results say which way to head ("Head south-west") as well as the distance.
+- Details: [`docs/locate.md`](docs/locate.md).
+
 ## Configuration
 
 All settings are in **one screen** (Mod Menu → *ravistarr's better commands*) with
 a tab per section: **Display** (numeral style for enchantment levels and effect
-amplifiers), **Enchantments**, **Attributes**, **Give** and **Execute**. If
+amplifiers), **Enchantments**, **Attributes**, **Give**, **Execute** and **Locate**. If
 [Cloth Config](https://modrinth.com/project/cloth-config) is installed it
 provides the tabbed interface (recommended, optional); without it the mod falls
 back to a plain screen with a button per section.
@@ -141,7 +149,8 @@ The enchantment module's settings can also be changed from the server with
 Attribute ranges are managed with `/bettercommands attribute ...`; see
 [`docs/attribute-limits.md`](docs/attribute-limits.md#commands). `/give` settings use
 `/bettercommands give ...`; see [`docs/give.md`](docs/give.md). `/execute` settings use
-`/bettercommands execute ...`; see [`docs/execute.md`](docs/execute.md#settings).
+`/bettercommands execute ...`; see [`docs/execute.md`](docs/execute.md#settings). `/locate`
+settings use `/bettercommands locate ...`; see [`docs/locate.md`](docs/locate.md#settings).
 
 All `/bettercommands` commands need operator permission (level 2, the same as vanilla
 `/attribute`). Running a setting name alone shows its current value; toggles flip when run
@@ -157,7 +166,7 @@ Requires Java 25 (Gradle provisions the toolchain).
 
 ```sh
 ./gradlew build            # compile, unit tests, production + sources jars
-./gradlew runGameTest      # server GameTests (58 tests; also run by build)
+./gradlew runGameTest      # server GameTests (63 tests; also run by build)
 ./gradlew runClientGameTest
 ```
 
@@ -174,11 +183,11 @@ Releases are published to Modrinth and CurseForge by a GitHub Action when a
 
 ## Roadmap: improving every command
 
-`/enchant`, `/effect`, `/attribute`, `/give` and `/execute` are done. [`docs/command-audit.md`](docs/command-audit.md)
+`/enchant`, `/effect`, `/attribute`, `/give`, `/execute` and `/locate` are done. [`docs/command-audit.md`](docs/command-audit.md)
 lists every vanilla command with its exact limits (audited against 26.2; re-check a command
 against 26.4.1 before working on it),
 what lifting each one would cost, and a ranked shortlist of what's next
-(`/locate`, `/forceload`, ...).
+(`/forceload`, ...).
 Requests and pull requests are welcome; see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Credits

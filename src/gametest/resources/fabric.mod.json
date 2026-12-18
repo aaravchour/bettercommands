@@ -17,7 +17,8 @@
       "com.ravistarr.bettercommands.BetterCommandsCommandTests",
       "com.ravistarr.bettercommands.AttributeLimitTests",
       "com.ravistarr.bettercommands.GiveTests",
-      "com.ravistarr.bettercommands.ExecuteTests"
+      "com.ravistarr.bettercommands.ExecuteTests",
+      "com.ravistarr.bettercommands.LocateTests"
     ],
     "fabric-client-gametest": [
       "com.ravistarr.bettercommands.BetterCommandsClientTests",

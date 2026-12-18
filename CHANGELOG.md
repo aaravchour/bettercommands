@@ -20,6 +20,12 @@
   - New conditions for `if` and `unless`: `entities <targets> <count range>`,
     `chance <0-1>` and `gamerule <rule> <value>` (number rules take a range).
   - An Execute settings tab and `/bettercommands execute ...` settings commands.
+- **`/locate` module** (see `docs/locate.md`):
+  - An optional range after the target (`/locate biome mushroom_fields 20000`), up to a
+    server-set maximum. The default ranges are configurable. Never below vanilla.
+  - Biome searches typed by players run on a background thread and report when done.
+  - Results say which way to head, and distances no longer overflow past ~46,000 blocks.
+  - A Locate settings tab and `/bettercommands locate ...` settings commands.
 
 ## 2.0.0 (unreleased)
 
