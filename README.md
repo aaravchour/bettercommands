@@ -8,8 +8,8 @@
 **ravistarr's better commands** combines [Better Enchant Command](#enchantment-features)
 and [Better Effect Command](#effect-features) into a single Fabric mod for
 **Minecraft Java 26.4.1** (Java 25+, Fabric Loader 0.20.1+, Fabric API 0.169.5+26.4.1).
-It widens `/enchant`, `/effect give` and `/attribute` far beyond vanilla limits and makes the
-underlying numeric effects behave safely at extreme levels.
+It widens `/enchant`, `/effect give` and `/attribute` far beyond vanilla limits, makes the
+underlying numeric effects behave safely at extreme levels, and makes `/give` far easier to use.
 
 This is the merged successor of two separate projects. **Do not install it
 alongside either original mod** — the mod declares `breaks` entries so Fabric
@@ -90,11 +90,22 @@ merged mod.
   rubber-band. Full table, commands and multiplayer notes:
   [`docs/attribute-limits.md`](docs/attribute-limits.md).
 
+## Give features
+
+- Give up to 100,000 items at once (vanilla stops at 100 stacks). What doesn't fit drops
+  packed into shulker boxes instead of hundreds of loose stacks. Configurable.
+- Plain-word options with tab completion:
+  `/give @s diamond_sword with enchant sharpness 10 name "&6Excalibur" unbreakable`.
+- Old pre-1.20.5 NBT commands work again: `diamond_sword{Enchantments:[{id:"sharpness",lvl:5s}]}`.
+- Suggestions inside `[...]` for enchantment, potion, effect and attribute IDs.
+- `/bettercommands give copy` turns the item in your hand into a copyable `/give` command.
+- Everything, settings included: [`docs/give.md`](docs/give.md).
+
 ## Configuration
 
 All settings are in **one screen** (Mod Menu → *ravistarr's better commands*) with
 a tab per section: **Display** (numeral style for enchantment levels and effect
-amplifiers), **Enchantments** and **Attributes**. If
+amplifiers), **Enchantments**, **Attributes** and **Give**. If
 [Cloth Config](https://modrinth.com/project/cloth-config) is installed it
 provides the tabbed interface (recommended, optional); without it the mod falls
 back to a plain screen with a button per section.
@@ -118,7 +129,8 @@ The enchantment module's settings can also be changed from the server with
 | `/bettercommands enchant maxEnchantmentImpulse <value>` | 4–256 | Knockback/Riptide/Lunge/Wind Burst cap. |
 
 Attribute ranges are managed with `/bettercommands attribute ...`; see
-[`docs/attribute-limits.md`](docs/attribute-limits.md#commands).
+[`docs/attribute-limits.md`](docs/attribute-limits.md#commands). `/give` settings use
+`/bettercommands give ...`; see [`docs/give.md`](docs/give.md).
 
 All `/bettercommands` commands need operator permission (level 2, the same as vanilla
 `/attribute`). Running a setting name alone shows its current value; toggles flip when run
@@ -134,7 +146,7 @@ Requires Java 25 (Gradle provisions the toolchain).
 
 ```sh
 ./gradlew build            # compile, unit tests, production + sources jars
-./gradlew runGameTest      # server GameTests (46 tests; also run by build)
+./gradlew runGameTest      # server GameTests (53 tests; also run by build)
 ./gradlew runClientGameTest
 ```
 
@@ -151,11 +163,11 @@ Releases are published to Modrinth and CurseForge by a GitHub Action when a
 
 ## Roadmap: improving every command
 
-`/enchant`, `/effect` and `/attribute` are done. [`docs/command-audit.md`](docs/command-audit.md)
+`/enchant`, `/effect`, `/attribute` and `/give` are done. [`docs/command-audit.md`](docs/command-audit.md)
 lists every vanilla command with its exact limits (audited against 26.2; re-check a command
 against 26.4.1 before working on it),
 what lifting each one would cost, and a ranked shortlist of what's next
-(`/give`, `/execute if blocks`, `/locate`, `/forceload`, ...).
+(`/execute if blocks`, `/locate`, `/forceload`, ...).
 Requests and pull requests are welcome; see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Credits

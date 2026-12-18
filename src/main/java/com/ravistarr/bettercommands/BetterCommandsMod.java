@@ -21,6 +21,6 @@ public final class BetterCommandsMod implements ModInitializer {
     public void onInitialize() {
         AttributeSync.register();
         BetterCommandsCommand.register();
-        LOGGER.info("Loaded: /enchant, /effect and /attribute improvements");
+        LOGGER.info("Loaded: /enchant, /effect, /attribute and /give improvements");
     }
 }
