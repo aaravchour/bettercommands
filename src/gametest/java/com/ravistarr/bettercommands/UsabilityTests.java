@@ -187,6 +187,79 @@ public final class UsabilityTests {
         });
     }
 
+    @SuppressWarnings("removal")
+    @GameTest
+    public void undoPutsBlocksBack(GameTestHelper h) throws Exception {
+        withDefaults(h, () -> {
+            List<Component> messages = new ArrayList<>();
+            ServerPlayer player = h.makeMockServerPlayerInLevel();
+            CommandSourceStack source = player.createCommandSourceStack()
+                .withPermission(PermissionSet.ALL_PERMISSIONS).withSource(recorder(messages));
+            net.minecraft.core.BlockPos a = h.absolutePos(new net.minecraft.core.BlockPos(0, 1, 0));
+            net.minecraft.core.BlockPos b = h.absolutePos(new net.minecraft.core.BlockPos(2, 2, 2));
+            String box = a.getX() + " " + a.getY() + " " + a.getZ() + " " + b.getX() + " " + b.getY() + " " + b.getZ();
+            var level = h.getLevel();
+            var chestPos = h.absolutePos(new net.minecraft.core.BlockPos(1, 1, 1));
+            level.setBlockAndUpdate(chestPos, net.minecraft.world.level.block.Blocks.CHEST.defaultBlockState());
+            ((net.minecraft.world.level.block.entity.ChestBlockEntity) level.getBlockEntity(chestPos))
+                .setItem(0, new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.EMERALD, 3));
+
+            run(h, source, "fill " + box + " minecraft:stone");
+            check(level.getBlockState(chestPos).is(net.minecraft.world.level.block.Blocks.STONE), "the fill ran");
+            run(h, source, "setblock " + a.getX() + " " + a.getY() + " " + a.getZ() + " minecraft:gold_block");
+            run(h, source, "bettercommands undo");
+            check(level.getBlockState(a).is(net.minecraft.world.level.block.Blocks.STONE), "undo reverts the setblock first");
+            run(h, source, "bettercommands undo");
+            check(level.getBlockState(a).isAir(), "then the fill");
+            var chest = level.getBlockEntity(chestPos);
+            check(chest instanceof net.minecraft.world.level.block.entity.ChestBlockEntity c && c.getItem(0).getCount() == 3,
+                "the chest and its items come back");
+            messages.clear();
+            run(h, source, "bettercommands undo");
+            check(messages.stream().anyMatch(m -> m.getString().startsWith("Nothing to undo")), "history runs out");
+
+            net.minecraft.core.BlockPos dest = h.absolutePos(new net.minecraft.core.BlockPos(4, 1, 0));
+            level.setBlockAndUpdate(a, net.minecraft.world.level.block.Blocks.DIAMOND_BLOCK.defaultBlockState());
+            run(h, source, "clone " + box + " " + dest.getX() + " " + dest.getY() + " " + dest.getZ() + " replace move");
+            check(level.getBlockState(dest).is(net.minecraft.world.level.block.Blocks.DIAMOND_BLOCK) && level.getBlockState(a).isAir(),
+                "the clone moved the block");
+            run(h, source, "bettercommands undo");
+            check(level.getBlockState(a).is(net.minecraft.world.level.block.Blocks.DIAMOND_BLOCK)
+                && !level.getBlockState(dest).is(net.minecraft.world.level.block.Blocks.DIAMOND_BLOCK), "undo reverts both regions");
+            level.setBlockAndUpdate(a, net.minecraft.world.level.block.Blocks.AIR.defaultBlockState());
+            level.setBlockAndUpdate(chestPos, net.minecraft.world.level.block.Blocks.AIR.defaultBlockState());
+        });
+    }
+
+    @SuppressWarnings("removal")
+    @GameTest
+    public void riskyCommandsAskFirst(GameTestHelper h) throws Exception {
+        withDefaults(h, () -> {
+            List<Component> messages = new ArrayList<>();
+            ServerPlayer player = h.makeMockServerPlayerInLevel();
+            CommandSourceStack source = player.createCommandSourceStack()
+                .withPermission(PermissionSet.ALL_PERMISSIONS).withSource(recorder(messages));
+            BetterCommandsConfig.usability().confirmKillAbove = 2;
+            for (int i = 0; i < 3; i++) {
+                h.spawn(net.minecraft.world.entity.EntityTypes.PIG, new net.minecraft.core.BlockPos(1, 1, 1)).addTag("bc_risky");
+            }
+            run(h, source, "kill @e[tag=bc_risky]");
+            check(messages.stream().anyMatch(m -> m.getString().contains("Run the same command again")), "kill asks first, got " + messages);
+            check(h.getLevel().getEntities(net.minecraft.world.entity.EntityTypes.PIG, e -> e.entityTags().contains("bc_risky")).size() == 3,
+                "nothing died yet");
+            run(h, source, "kill @e[tag=bc_risky]");
+            check(h.getLevel().getEntities(net.minecraft.world.entity.EntityTypes.PIG,
+                e -> e.isAlive() && e.entityTags().contains("bc_risky")).isEmpty(), "running it again confirms");
+
+            for (int i = 0; i < 3; i++) {
+                h.spawn(net.minecraft.world.entity.EntityTypes.PIG, new net.minecraft.core.BlockPos(1, 1, 1)).addTag("bc_risky2");
+            }
+            TestCommands.execute(source(h), "kill @e[tag=bc_risky2]");
+            check(h.getLevel().getEntities(net.minecraft.world.entity.EntityTypes.PIG,
+                e -> e.isAlive() && e.entityTags().contains("bc_risky2")).isEmpty(), "non-player sources aren't asked");
+        });
+    }
+
     private interface Body {
         void run() throws Exception;
     }
