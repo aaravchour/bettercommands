@@ -12,6 +12,7 @@ public final class BetterCommandsConfigScreen {
     public static final String DISPLAY_TAB_KEY = "config.bettercommands.tab.display";
     public static final String ENCHANTMENT_TAB_KEY = "config.bettercommands.tab.enchantments";
     public static final String ATTRIBUTE_TAB_KEY = "config.bettercommands.tab.attributes";
+    public static final String GIVE_TAB_KEY = "config.bettercommands.tab.give";
 
     private BetterCommandsConfigScreen() {
     }
@@ -96,6 +97,26 @@ public final class BetterCommandsConfigScreen {
                 .setSaveConsumer(value -> limit.max = value)
                 .build());
         });
+
+        BetterCommandsConfig.GiveSettings giveSettings = config.give;
+        ConfigCategory give = builder.getOrCreateCategory(Component.translatable(GIVE_TAB_KEY));
+        give.addEntry(entry.startTextDescription(label("give.hint")).build());
+        give.addEntry(entry.startBooleanToggle(label("give.enabled"), giveSettings.enabled)
+            .setDefaultValue(true)
+            .setSaveConsumer(value -> giveSettings.enabled = value)
+            .build());
+        give.addEntry(entry.startBooleanToggle(label("give.packIntoShulkerBoxes"), giveSettings.packIntoShulkerBoxes)
+            .setDefaultValue(true)
+            .setSaveConsumer(value -> giveSettings.packIntoShulkerBoxes = value)
+            .build());
+        give.addEntry(entry.startIntField(label("give.maxTotalCount"), giveSettings.maxTotalCount)
+            .setMin(1).setMax(BetterCommandsConfig.GiveSettings.MAX_TOTAL_CEILING).setDefaultValue(100_000)
+            .setSaveConsumer(value -> giveSettings.maxTotalCount = value)
+            .build());
+        give.addEntry(entry.startIntField(label("give.maxDropsPerPlayer"), giveSettings.maxDropsPerPlayer)
+            .setMin(1).setMax(BetterCommandsConfig.GiveSettings.MAX_DROPS_CEILING).setDefaultValue(128)
+            .setSaveConsumer(value -> giveSettings.maxDropsPerPlayer = value)
+            .build());
 
         return builder.build();
     }

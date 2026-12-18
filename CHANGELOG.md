@@ -1,5 +1,20 @@
 # Changelog
 
+## 2.1.0 (unreleased)
+
+### Added
+- **`/give` module** (see `docs/give.md`):
+  - Gives up to 100,000 items per player by default (vanilla stops at 100 stacks). What doesn't
+    fit drops packed into shulker boxes, 27 stacks to a box, with a limit on drops per player.
+    All of it is configurable, and never stricter than vanilla.
+  - Plain-word options: `/give @s diamond_sword with enchant sharpness 10 name "&6Excalibur" unbreakable`,
+    with tab completion for every option.
+  - Pre-1.20.5 NBT works again (`diamond_sword{Enchantments:[...]}`), converted by the game's
+    own upgrader, anywhere an item is typed.
+  - Value suggestions inside `[...]` for enchantments, potions, attribute modifiers and dye colors.
+  - `/bettercommands give copy` turns the held item into a clickable, copyable `/give` command.
+  - A Give settings tab and `/bettercommands give ...` settings commands.
+
 ## 2.0.0 (unreleased)
 
 ### Changed

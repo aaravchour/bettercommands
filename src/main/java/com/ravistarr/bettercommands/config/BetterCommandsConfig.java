@@ -37,6 +37,27 @@ public final class BetterCommandsConfig {
     public NumeralStyle numeralStyle = NumeralStyle.ROMAN;
     public Enchantments enchantments = new Enchantments();
     public AttributeSettings attributes = new AttributeSettings();
+    public GiveSettings give = new GiveSettings();
+
+    /**
+     * Settings for {@code /give}. Vanilla refuses more than 100 stacks; these replace that cap.
+     * The effective cap is never lower than vanilla's.
+     */
+    public static final class GiveSettings {
+        public static final int MAX_TOTAL_CEILING = 10_000_000;
+        public static final int MAX_DROPS_CEILING = 4096;
+
+        public boolean enabled = true;
+        /** Most items one /give may hand to each player. */
+        public int maxTotalCount = 100_000;
+        /** Pack what doesn't fit in the inventory into shulker boxes of 27 stacks. */
+        public boolean packIntoShulkerBoxes = true;
+        /** Most item entities one /give may drop per player (boxes when packing, stacks otherwise). */
+        public int maxDropsPerPlayer = 128;
+
+        public int totalLimit() { return Math.clamp(maxTotalCount, 1, MAX_TOTAL_CEILING); }
+        public int dropLimit() { return Math.clamp(maxDropsPerPlayer, 1, MAX_DROPS_CEILING); }
+    }
 
     /**
      * Settings for {@code /attribute}: per-attribute ranges that replace vanilla's caps.
@@ -101,6 +122,10 @@ public final class BetterCommandsConfig {
         return get().attributes;
     }
 
+    public static GiveSettings give() {
+        return get().give;
+    }
+
     public NumeralStyle numeralStyle() {
         return numeralStyle == null ? NumeralStyle.ROMAN : numeralStyle;
     }
@@ -132,6 +157,9 @@ public final class BetterCommandsConfig {
         }
         if (attributes.limits == null) {
             attributes.limits = AttributeSettings.defaultLimits();
+        }
+        if (give == null) {
+            give = new GiveSettings();
         }
     }
 

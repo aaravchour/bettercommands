@@ -51,7 +51,10 @@
     "enchant.RemoveBinomialMixin",
     "enchant.ReplaceDiskMixin",
     "enchant.ThrownTridentMixin",
-    "enchant.UniformBonusCountMixin"
+    "enchant.UniformBonusCountMixin",
+    "give.GiveCommandMixin",
+    "give.ItemParserMixin",
+    "give.ItemParserStateMixin"
   ],
   "client": [
     "effect.EffectsInInventoryMixin",

@@ -19,5 +19,12 @@
   "config.bettercommands.attribute.min": "%s: Minimum",
   "config.bettercommands.attribute.max": "%s: Maximum",
   "config.bettercommands.attribute.hint": "Ranges replace vanilla's attribute caps. On a server, the server's settings apply; other attributes: /bettercommands attribute",
-  "config.bettercommands.attribute.fallbackHint": "Ranges: install Cloth Config or use /bettercommands attribute"
+  "config.bettercommands.attribute.fallbackHint": "Ranges: install Cloth Config or use /bettercommands attribute",
+  "config.bettercommands.tab.give": "Give",
+  "config.bettercommands.give.enabled": "Raise /give Limits",
+  "config.bettercommands.give.packIntoShulkerBoxes": "Pack Overflow into Shulker Boxes",
+  "config.bettercommands.give.maxTotalCount": "Max Items per /give",
+  "config.bettercommands.give.maxDropsPerPlayer": "Max Dropped Items per Player",
+  "config.bettercommands.give.hint": "Never stricter than vanilla. Items that don't fit in the inventory drop at the player, packed 27 stacks to a shulker box. Copy your held item as a command: /bettercommands give copy",
+  "config.bettercommands.give.fallbackHint": "Limits: install Cloth Config or use /bettercommands give"
 }
