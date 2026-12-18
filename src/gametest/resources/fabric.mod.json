@@ -16,7 +16,8 @@
       "com.ravistarr.bettercommands.EnchantmentScalingTests",
       "com.ravistarr.bettercommands.BetterCommandsCommandTests",
       "com.ravistarr.bettercommands.AttributeLimitTests",
-      "com.ravistarr.bettercommands.GiveTests"
+      "com.ravistarr.bettercommands.GiveTests",
+      "com.ravistarr.bettercommands.ExecuteTests"
     ],
     "fabric-client-gametest": [
       "com.ravistarr.bettercommands.BetterCommandsClientTests",

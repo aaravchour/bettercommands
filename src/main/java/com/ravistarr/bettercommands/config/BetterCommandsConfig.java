@@ -38,6 +38,31 @@ public final class BetterCommandsConfig {
     public Enchantments enchantments = new Enchantments();
     public AttributeSettings attributes = new AttributeSettings();
     public GiveSettings give = new GiveSettings();
+    public ExecuteSettings execute = new ExecuteSettings();
+
+    /**
+     * Settings for {@code /execute}. Vanilla compares at most 32768 blocks in {@code if|unless blocks};
+     * with this module on, that limit follows the {@code max_block_modifications} game rule (like
+     * /fill and /clone) unless {@link #maxBlocksCompared} sets one. Never stricter than vanilla.
+     */
+    public static final class ExecuteSettings {
+        public static final int VANILLA_MAX_BLOCKS = 32768;
+        public static final int MAX_BLOCKS_CEILING = 100_000_000;
+
+        /** Turns on the raised block limit and the extra if/unless conditions. */
+        public boolean enabled = true;
+        /** Most blocks {@code if|unless blocks} compares. 0 follows the max_block_modifications game rule. */
+        public int maxBlocksCompared = 0;
+
+        /** The block limit to use, given the world's max_block_modifications value. */
+        public int blocksLimit(int gameRule) {
+            if (!enabled) {
+                return VANILLA_MAX_BLOCKS;
+            }
+            int chosen = maxBlocksCompared > 0 ? Math.min(maxBlocksCompared, MAX_BLOCKS_CEILING) : gameRule;
+            return Math.max(VANILLA_MAX_BLOCKS, chosen);
+        }
+    }
 
     /**
      * Settings for {@code /give}. Vanilla refuses more than 100 stacks; these replace that cap.
@@ -126,6 +151,10 @@ public final class BetterCommandsConfig {
         return get().give;
     }
 
+    public static ExecuteSettings execute() {
+        return get().execute;
+    }
+
     public NumeralStyle numeralStyle() {
         return numeralStyle == null ? NumeralStyle.ROMAN : numeralStyle;
     }
@@ -160,6 +189,9 @@ public final class BetterCommandsConfig {
         }
         if (give == null) {
             give = new GiveSettings();
+        }
+        if (execute == null) {
+            execute = new ExecuteSettings();
         }
     }
 
