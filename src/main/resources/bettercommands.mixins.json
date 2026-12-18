@@ -58,6 +58,7 @@
     "execute.ExecuteCommandMixin",
     "usability.CommandsMixin",
     "usability.CommandSourceStackMixin",
+    "usability.CommandSourceStackSuccessMixin",
     "usability.EffectCommandsInvoker",
     "usability.TimeArgumentMixin"
   ],

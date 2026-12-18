@@ -107,6 +107,86 @@ public final class UsabilityTests {
         });
     }
 
+    @GameTest
+    public void summonTakesPlainWordOptions(GameTestHelper h) throws Exception {
+        withDefaults(h, () -> {
+            CommandSourceStack source = source(h);
+            net.minecraft.world.phys.Vec3 at = h.absoluteVec(new net.minecraft.world.phys.Vec3(1.5, 1, 1.5));
+            String pos = String.format(java.util.Locale.ROOT, "%.2f %.2f %.2f", at.x, at.y, at.z);
+            int made = TestCommands.execute(source, "summon minecraft:zombie " + pos
+                + " with name \"&cBob\" baby noai armor diamond hand iron_sword health 50 tag bc_summon count 3");
+            check(made == 3, "count summons several, got " + made);
+            var zombies = h.getLevel().getEntities(
+                net.minecraft.world.entity.EntityTypes.ZOMBIE, e -> e.entityTags().contains("bc_summon"));
+            check(zombies.size() == 3, "three tagged zombies, got " + zombies.size());
+            var zombie = zombies.get(0);
+            check(zombie.isBaby() && zombie.isNoAi(), "baby and noai");
+            check(zombie.getCustomName() != null && zombie.getCustomName().getString().equals("Bob"), "the name");
+            check(zombie.getItemBySlot(net.minecraft.world.entity.EquipmentSlot.HEAD)
+                .is(net.minecraft.world.item.Items.DIAMOND_HELMET), "diamond armor");
+            check(zombie.getMaxHealth() == 50 && zombie.getHealth() == 50, "health 50");
+
+            int stands = h.getLevel().getEntities(net.minecraft.world.entity.EntityTypes.ARMOR_STAND, e -> true).size();
+            check(fails(source, "summon minecraft:armor_stand " + pos + " with noai"), "noai needs a mob");
+            check(h.getLevel().getEntities(net.minecraft.world.entity.EntityTypes.ARMOR_STAND, e -> true).size() == stands,
+                "a failed option leaves nothing behind");
+            check(fails(source, "summon minecraft:zombie " + pos + " with sparkly"), "unknown options are refused");
+        });
+    }
+
+    @GameTest
+    public void copiedEntitiesAndBlocksComeBack(GameTestHelper h) throws Exception {
+        withDefaults(h, () -> {
+            CommandSourceStack source = source(h);
+            var level = h.getLevel();
+            var sheep = h.spawn(net.minecraft.world.entity.EntityTypes.SHEEP, new net.minecraft.core.BlockPos(1, 1, 1));
+            sheep.setCustomName(Component.literal("Dolly"));
+            sheep.addTag("bc_copy_original");
+            String summon = com.ravistarr.bettercommands.usability.CopyLookedAt.summonCommand(sheep, level.registryAccess());
+            check(!summon.contains("UUID"), "the copy gets a new UUID");
+            TestCommands.execute(source, summon.replace("bc_copy_original", "bc_copy_copy"));
+            var copies = level.getEntities(net.minecraft.world.entity.EntityTypes.SHEEP,
+                e -> e.entityTags().contains("bc_copy_copy"));
+            check(copies.size() == 1 && copies.get(0).getCustomName().getString().equals("Dolly"),
+                "the summoned copy keeps its name");
+
+            net.minecraft.core.BlockPos chest = new net.minecraft.core.BlockPos(2, 1, 2);
+            h.setBlock(chest, net.minecraft.world.level.block.Blocks.CHEST);
+            var container = (net.minecraft.world.level.block.entity.ChestBlockEntity) level.getBlockEntity(h.absolutePos(chest));
+            container.setItem(0, new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.DIAMOND, 7));
+            ServerPlayer player = h.makeMockServerPlayerInLevel();
+            String setblock = com.ravistarr.bettercommands.usability.CopyLookedAt.setblockCommand(player,
+                h.absolutePos(chest), level.registryAccess());
+            h.setBlock(chest, net.minecraft.world.level.block.Blocks.AIR);
+            TestCommands.execute(source, setblock);
+            var restored = (net.minecraft.world.level.block.entity.ChestBlockEntity) level.getBlockEntity(h.absolutePos(chest));
+            check(restored != null && restored.getItem(0).getCount() == 7, "the chest comes back with its items");
+        });
+    }
+
+    @SuppressWarnings("removal")
+    @GameTest
+    public void resultsAndHelpAreClickable(GameTestHelper h) throws Exception {
+        withDefaults(h, () -> {
+            List<Component> messages = new ArrayList<>();
+            ServerPlayer player = h.makeMockServerPlayerInLevel();
+            CommandSourceStack source = player.createCommandSourceStack()
+                .withPermission(PermissionSet.ALL_PERMISSIONS).withSource(recorder(messages));
+            run(h, source, "data get entity @s Health");
+            check(messages.stream().anyMatch(m -> m.getStyle().getClickEvent()
+                instanceof net.minecraft.network.chat.ClickEvent.CopyToClipboard), "data get copies on click, got " + messages);
+
+            messages.clear();
+            run(h, source, "help give");
+            check(messages.stream().anyMatch(m -> suggests(m, "/give @a cooked_beef 64")), "help shows examples");
+
+            messages.clear();
+            run(h, source, "summon minecraft:zombei");
+            check(messages.stream().anyMatch(m -> m.getString().startsWith("Did you mean minecraft:zombie")),
+                "unknown entity IDs get a hint too, got " + messages);
+        });
+    }
+
     private interface Body {
         void run() throws Exception;
     }

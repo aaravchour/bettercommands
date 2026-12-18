@@ -43,7 +43,14 @@ public final class DidYouMean {
 
     /** A parse error: the bad word starts at the error's cursor. */
     public static void afterParseError(CommandSourceStack source, String input, CommandSyntaxException error) {
-        if (!enabled() || !(source.getEntity() instanceof ServerPlayer player) || error.getCursor() < 0) {
+        if (!enabled() || !(source.getEntity() instanceof ServerPlayer player)) {
+            return;
+        }
+        // Some arguments look IDs up while parsing and leave the cursor after the ID.
+        if (unknownId(source, error.getRawMessage(), input)) {
+            return;
+        }
+        if (error.getCursor() < 0) {
             return;
         }
         int cursor = Math.min(error.getCursor(), input.length());
@@ -69,25 +76,32 @@ public final class DidYouMean {
 
     /** An error while running: "Can't find element 'x' of type 'y'" names the ID and its registry. */
     public static void afterError(CommandSourceStack source, Message message) {
-        if (!enabled() || !(source.getEntity() instanceof ServerPlayer)
-            || !(message instanceof Component component)
+        if (enabled() && source.getEntity() instanceof ServerPlayer) {
+            unknownId(source, message, CURRENT_COMMAND.get());
+        }
+    }
+
+    /** Handles an "unknown ID" message; returns whether it was one. */
+    private static boolean unknownId(CommandSourceStack source, Message message, @Nullable String command) {
+        if (!(message instanceof Component component)
             || !(component.getContents() instanceof TranslatableContents translatable)
             || !UNKNOWN_ID_KEYS.contains(translatable.getKey())
             || translatable.getArgs().length < 2) {
-            return;
+            return false;
         }
         String typed = plain(translatable.getArgs()[0]);
         Identifier registryId = Identifier.tryParse(plain(translatable.getArgs()[1]));
         if (typed.isEmpty() || registryId == null) {
-            return;
+            return false;
         }
         Optional<? extends Registry<?>> registry = source.getServer().registryAccess()
             .lookup(ResourceKey.createRegistryKey(registryId));
         if (registry.isEmpty()) {
-            return;
+            return false;
         }
         Stream<String> ids = registry.get().keySet().stream().map(Identifier::toString);
-        closest(typed, ids).ifPresent(best -> source.sendFailure(hint(best, fixedCommand(typed, best))));
+        closest(typed, ids).ifPresent(best -> source.sendFailure(hint(best, fixedCommand(command, typed, best))));
+        return true;
     }
 
     private static boolean enabled() {
@@ -99,8 +113,7 @@ public final class DidYouMean {
     }
 
     /** The command being run with the mistyped ID replaced, or null when it can't be found in it. */
-    private static @Nullable String fixedCommand(String typed, String best) {
-        String command = CURRENT_COMMAND.get();
+    private static @Nullable String fixedCommand(@Nullable String command, String typed, String best) {
         if (command == null) {
             return null;
         }
