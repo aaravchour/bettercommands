@@ -1,6 +1,6 @@
 # Changelog
 
-## 2.1.0 (unreleased)
+## 2.1.0 (2026-12-18)
 
 ### Added
 - **`/give` module** (see `docs/give.md`):
@@ -26,8 +26,18 @@
   - Biome searches typed by players run on a background thread and report when done.
   - Results say which way to head, and distances no longer overflow past ~46,000 blocks.
   - A Locate settings tab and `/bettercommands locate ...` settings commands.
+- **Easier commands** (see `docs/usability.md`):
+  - "Did you mean ...?" hints with a click-to-fix button for mistyped commands, IDs and names.
+  - Pre-26.4 game rule names (`keepInventory`, `disableRaids`, ...) still work, with their old meaning.
+  - Durations with units (`5m`, `1h30m`) in `/effect give` and `/weather`.
+  - `/summon <entity> [pos] with name "Bob" baby noai armor diamond ...`, with tab completion.
+  - `/bettercommands copy` turns what you look at into a `/summon` or `/setblock` command.
+  - `/data get` results copy on click; `/help <command>` shows clickable examples.
+  - `/bettercommands undo` for `/fill`, `/clone` and `/setblock`.
+  - `/kill` on other players or many entities, and very big `/fill`, ask to be run again first.
+  - An Easier Commands settings tab and `/bettercommands usability ...` settings commands.
 
-## 2.0.0 (unreleased)
+## 2.0.0 (2026-12-18)
 
 ### Changed
 - **Now targets Minecraft 26.4.1** (Fabric Loader 0.20.1+, Fabric API 0.169.5+26.4.1).

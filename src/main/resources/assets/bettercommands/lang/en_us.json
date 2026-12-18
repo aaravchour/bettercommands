@@ -43,5 +43,18 @@
   "config.bettercommands.locate.poiRadius": "POI Search Range (blocks)",
   "config.bettercommands.locate.maxPoiRadius": "Max POI Range per Search",
   "config.bettercommands.locate.hint": "Ranges are used when /locate gives none; the max ranges cap /locate <kind> <target> <range>. Never below vanilla. Results show which way to head.",
-  "config.bettercommands.locate.fallbackHint": "Ranges: install Cloth Config or use /bettercommands locate"
+  "config.bettercommands.locate.fallbackHint": "Ranges: install Cloth Config or use /bettercommands locate",
+  "config.bettercommands.tab.usability": "Easier Commands",
+  "config.bettercommands.usability.hint": "Helpers that work across all commands. Undo and confirmations apply to commands players type, not functions or command blocks.",
+  "config.bettercommands.usability.didYouMean": "Did-You-Mean Hints",
+  "config.bettercommands.usability.oldGameRuleNames": "Old Game Rule Names",
+  "config.bettercommands.usability.timeUnits": "Time Units (5m, 1h)",
+  "config.bettercommands.usability.clickableResults": "Copy /data Results",
+  "config.bettercommands.usability.helpExamples": "Examples in /help",
+  "config.bettercommands.usability.undoSteps": "Undo Steps per Player (0 = off)",
+  "config.bettercommands.usability.undoMaxBlocks": "Largest Edit Saved for Undo (blocks)",
+  "config.bettercommands.usability.confirmRiskyCommands": "Confirm Risky Commands",
+  "config.bettercommands.usability.confirmKillAbove": "Confirm /kill Above (entities)",
+  "config.bettercommands.usability.confirmFillAbove": "Confirm /fill Above (blocks)",
+  "config.bettercommands.usability.fallbackHint": "Limits: install Cloth Config or use /bettercommands usability"
 }

@@ -15,6 +15,7 @@ public final class BetterCommandsConfigScreen {
     public static final String GIVE_TAB_KEY = "config.bettercommands.tab.give";
     public static final String EXECUTE_TAB_KEY = "config.bettercommands.tab.execute";
     public static final String LOCATE_TAB_KEY = "config.bettercommands.tab.locate";
+    public static final String USABILITY_TAB_KEY = "config.bettercommands.tab.usability";
 
     private BetterCommandsConfigScreen() {
     }
@@ -175,6 +176,36 @@ public final class BetterCommandsConfigScreen {
             .setDefaultValue(1024)
             .setSaveConsumer(value -> locateSettings.maxPoiRadius = value)
             .build());
+
+        BetterCommandsConfig.UsabilitySettings usability = config.usability;
+        BetterCommandsConfig.UsabilitySettings defaults = new BetterCommandsConfig.UsabilitySettings();
+        ConfigCategory easier = builder.getOrCreateCategory(Component.translatable(USABILITY_TAB_KEY));
+        easier.addEntry(entry.startTextDescription(label("usability.hint")).build());
+        easier.addEntry(entry.startBooleanToggle(label("usability.didYouMean"), usability.didYouMean)
+            .setDefaultValue(defaults.didYouMean).setSaveConsumer(value -> usability.didYouMean = value).build());
+        easier.addEntry(entry.startBooleanToggle(label("usability.oldGameRuleNames"), usability.oldGameRuleNames)
+            .setDefaultValue(defaults.oldGameRuleNames).setSaveConsumer(value -> usability.oldGameRuleNames = value).build());
+        easier.addEntry(entry.startBooleanToggle(label("usability.timeUnits"), usability.timeUnits)
+            .setDefaultValue(defaults.timeUnits).setSaveConsumer(value -> usability.timeUnits = value).build());
+        easier.addEntry(entry.startBooleanToggle(label("usability.clickableResults"), usability.clickableResults)
+            .setDefaultValue(defaults.clickableResults).setSaveConsumer(value -> usability.clickableResults = value).build());
+        easier.addEntry(entry.startBooleanToggle(label("usability.helpExamples"), usability.helpExamples)
+            .setDefaultValue(defaults.helpExamples).setSaveConsumer(value -> usability.helpExamples = value).build());
+        easier.addEntry(entry.startIntField(label("usability.undoSteps"), usability.undoSteps)
+            .setMin(0).setMax(BetterCommandsConfig.UsabilitySettings.MAX_UNDO_STEPS_CEILING)
+            .setDefaultValue(defaults.undoSteps).setSaveConsumer(value -> usability.undoSteps = value).build());
+        easier.addEntry(entry.startIntField(label("usability.undoMaxBlocks"), usability.undoMaxBlocks)
+            .setMin(1).setMax(BetterCommandsConfig.UsabilitySettings.MAX_UNDO_BLOCKS_CEILING)
+            .setDefaultValue(defaults.undoMaxBlocks).setSaveConsumer(value -> usability.undoMaxBlocks = value).build());
+        easier.addEntry(entry.startBooleanToggle(label("usability.confirmRiskyCommands"), usability.confirmRiskyCommands)
+            .setDefaultValue(defaults.confirmRiskyCommands)
+            .setSaveConsumer(value -> usability.confirmRiskyCommands = value).build());
+        easier.addEntry(entry.startIntField(label("usability.confirmKillAbove"), usability.confirmKillAbove)
+            .setMin(1).setDefaultValue(defaults.confirmKillAbove)
+            .setSaveConsumer(value -> usability.confirmKillAbove = value).build());
+        easier.addEntry(entry.startIntField(label("usability.confirmFillAbove"), usability.confirmFillAbove)
+            .setMin(1).setDefaultValue(defaults.confirmFillAbove)
+            .setSaveConsumer(value -> usability.confirmFillAbove = value).build());
 
         return builder.build();
     }

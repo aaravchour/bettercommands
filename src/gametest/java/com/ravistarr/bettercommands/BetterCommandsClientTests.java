@@ -6,6 +6,7 @@ import com.ravistarr.bettercommands.config.BetterCommandsVanillaConfigScreen;
 import com.ravistarr.bettercommands.config.ExecuteSettingsScreen;
 import com.ravistarr.bettercommands.config.GiveSettingsScreen;
 import com.ravistarr.bettercommands.config.LocateSettingsScreen;
+import com.ravistarr.bettercommands.config.UsabilitySettingsScreen;
 import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
 import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
 import net.minecraft.client.gui.screens.Screen;
@@ -31,6 +32,9 @@ public final class BetterCommandsClientTests implements FabricClientGameTest {
             context.setScreen(() -> new LocateSettingsScreen(null));
             context.waitForScreen(LocateSettingsScreen.class);
             context.takeScreenshot("bettercommands-locate-fallback");
+            context.setScreen(() -> new UsabilitySettingsScreen(null));
+            context.waitForScreen(UsabilitySettingsScreen.class);
+            context.takeScreenshot("bettercommands-usability-fallback");
             context.setScreen(() -> new BetterCommandsVanillaConfigScreen(null));
             context.waitForScreen(BetterCommandsVanillaConfigScreen.class);
             context.takeScreenshot("bettercommands-settings-fallback");

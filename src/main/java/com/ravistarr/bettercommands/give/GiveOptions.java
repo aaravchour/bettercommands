@@ -106,10 +106,10 @@ public final class GiveOptions {
     }
 
     /** One word of the options, with where it starts in the full command. */
-    record Word(String text, int start, boolean quoted) {
+    public record Word(String text, int start, boolean quoted) {
     }
 
-    static List<Word> split(String input, int start) throws CommandSyntaxException {
+    public static List<Word> split(String input, int start) throws CommandSyntaxException {
         StringReader reader = new StringReader(input);
         reader.setCursor(start);
         List<Word> words = new ArrayList<>();

@@ -55,7 +55,16 @@
     "give.GiveCommandMixin",
     "give.ItemParserMixin",
     "give.ItemParserStateMixin",
-    "execute.ExecuteCommandMixin"
+    "execute.ExecuteCommandMixin",
+    "usability.CommandsMixin",
+    "usability.CommandSourceStackMixin",
+    "usability.CloneCommandsMixin",
+    "usability.CommandSourceStackSuccessMixin",
+    "usability.EffectCommandsInvoker",
+    "usability.FillCommandMixin",
+    "usability.KillCommandMixin",
+    "usability.SetBlockCommandMixin",
+    "usability.TimeArgumentMixin"
   ],
   "client": [
     "effect.EffectsInInventoryMixin",

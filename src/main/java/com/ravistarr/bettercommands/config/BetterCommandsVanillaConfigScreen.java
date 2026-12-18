@@ -28,26 +28,23 @@ public final class BetterCommandsVanillaConfigScreen extends Screen {
     protected void init() {
         int x = this.width / 2 - 100;
         int y = this.height / 4;
-        this.addRenderableWidget(Button.builder(tabLabel(BetterCommandsConfigScreen.DISPLAY_TAB_KEY), button ->
-            openTab(new DisplaySettingsScreen(this)))
-            .bounds(x, y, 200, TAB_HEIGHT).build());
-        this.addRenderableWidget(Button.builder(tabLabel(BetterCommandsConfigScreen.ENCHANTMENT_TAB_KEY), button ->
-            openTab(new EnchantmentSettingsScreen(this)))
-            .bounds(x, y + TAB_HEIGHT + TAB_SPACING, 200, TAB_HEIGHT).build());
-        this.addRenderableWidget(Button.builder(tabLabel(BetterCommandsConfigScreen.ATTRIBUTE_TAB_KEY), button ->
-            openTab(new AttributeSettingsScreen(this)))
-            .bounds(x, y + 2 * (TAB_HEIGHT + TAB_SPACING), 200, TAB_HEIGHT).build());
-        this.addRenderableWidget(Button.builder(tabLabel(BetterCommandsConfigScreen.GIVE_TAB_KEY), button ->
-            openTab(new GiveSettingsScreen(this)))
-            .bounds(x, y + 3 * (TAB_HEIGHT + TAB_SPACING), 200, TAB_HEIGHT).build());
-        this.addRenderableWidget(Button.builder(tabLabel(BetterCommandsConfigScreen.EXECUTE_TAB_KEY), button ->
-            openTab(new ExecuteSettingsScreen(this)))
-            .bounds(x, y + 4 * (TAB_HEIGHT + TAB_SPACING), 200, TAB_HEIGHT).build());
-        this.addRenderableWidget(Button.builder(tabLabel(BetterCommandsConfigScreen.LOCATE_TAB_KEY), button ->
-            openTab(new LocateSettingsScreen(this)))
-            .bounds(x, y + 5 * (TAB_HEIGHT + TAB_SPACING), 200, TAB_HEIGHT).build());
+        // Two columns, so every tab fits above Done on small windows.
+        tab(0, BetterCommandsConfigScreen.DISPLAY_TAB_KEY, () -> new DisplaySettingsScreen(this));
+        tab(1, BetterCommandsConfigScreen.ENCHANTMENT_TAB_KEY, () -> new EnchantmentSettingsScreen(this));
+        tab(2, BetterCommandsConfigScreen.ATTRIBUTE_TAB_KEY, () -> new AttributeSettingsScreen(this));
+        tab(3, BetterCommandsConfigScreen.GIVE_TAB_KEY, () -> new GiveSettingsScreen(this));
+        tab(4, BetterCommandsConfigScreen.EXECUTE_TAB_KEY, () -> new ExecuteSettingsScreen(this));
+        tab(5, BetterCommandsConfigScreen.LOCATE_TAB_KEY, () -> new LocateSettingsScreen(this));
+        tab(6, BetterCommandsConfigScreen.USABILITY_TAB_KEY, () -> new UsabilitySettingsScreen(this));
         this.addRenderableWidget(Button.builder(CommonComponents.GUI_DONE, button -> onClose())
             .bounds(x, this.height - 28, 200, TAB_HEIGHT).build());
+    }
+
+    private void tab(int index, String key, java.util.function.Supplier<Screen> screen) {
+        int x = this.width / 2 - 100 + (index % 2) * 102;
+        int y = this.height / 4 + (index / 2) * (TAB_HEIGHT + TAB_SPACING);
+        this.addRenderableWidget(Button.builder(tabLabel(key), button -> openTab(screen.get()))
+            .bounds(x, y, 98, TAB_HEIGHT).build());
     }
 
     private void openTab(Screen tab) {
