@@ -40,6 +40,34 @@ public final class BetterCommandsConfig {
     public GiveSettings give = new GiveSettings();
     public ExecuteSettings execute = new ExecuteSettings();
     public LocateSettings locate = new LocateSettings();
+    public UsabilitySettings usability = new UsabilitySettings();
+
+    /** Settings for the features that make all commands easier to use. */
+    public static final class UsabilitySettings {
+        public static final int MAX_UNDO_STEPS_CEILING = 100;
+        public static final int MAX_UNDO_BLOCKS_CEILING = 10_000_000;
+
+        /** "Did you mean ...?" hints for mistyped names, with a click to fix the command. */
+        public boolean didYouMean = true;
+        /** Accept pre-26.4 game rule names such as keepInventory. */
+        public boolean oldGameRuleNames = true;
+        /** Durations like 5m or 1h30m in /effect give and /weather. */
+        public boolean timeUnits = true;
+        /** Click /data get results to copy them; examples in /help. */
+        public boolean clickableResults = true;
+        public boolean helpExamples = true;
+        /** How many /fill, /clone and /setblock commands each player can undo. 0 turns undo off. */
+        public int undoSteps = 10;
+        /** Largest edit (in blocks) that is saved for undo. */
+        public int undoMaxBlocks = 1_000_000;
+        /** Ask players to run risky commands twice: /kill on other players or many entities, big /fill. */
+        public boolean confirmRiskyCommands = true;
+        public int confirmKillAbove = 50;
+        public int confirmFillAbove = 50_000;
+
+        public int undoLimit() { return Math.clamp(undoSteps, 0, MAX_UNDO_STEPS_CEILING); }
+        public int undoBlockLimit() { return Math.clamp(undoMaxBlocks, 1, MAX_UNDO_BLOCKS_CEILING); }
+    }
 
     /**
      * Settings for {@code /locate}. Each kind of search has a default range (used when the command
@@ -194,6 +222,10 @@ public final class BetterCommandsConfig {
         return get().locate;
     }
 
+    public static UsabilitySettings usability() {
+        return get().usability;
+    }
+
     public NumeralStyle numeralStyle() {
         return numeralStyle == null ? NumeralStyle.ROMAN : numeralStyle;
     }
@@ -234,6 +266,9 @@ public final class BetterCommandsConfig {
         }
         if (locate == null) {
             locate = new LocateSettings();
+        }
+        if (usability == null) {
+            usability = new UsabilitySettings();
         }
     }
 

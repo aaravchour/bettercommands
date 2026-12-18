@@ -4,6 +4,8 @@ import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.ravistarr.bettercommands.execute.ExecuteConditions;
 import com.ravistarr.bettercommands.give.GiveWithCommand;
 import com.ravistarr.bettercommands.locate.BetterLocateCommand;
+import com.ravistarr.bettercommands.usability.EffectDurationCommand;
+import com.ravistarr.bettercommands.usability.OldGameRuleCommand;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.CommandPermissionLevels;
@@ -30,6 +32,8 @@ public final class BetterCommandsCommand {
             GiveWithCommand.register(dispatcher);
             ExecuteConditions.register(dispatcher, registryAccess);
             BetterLocateCommand.register(dispatcher);
+            OldGameRuleCommand.register(dispatcher, registryAccess);
+            EffectDurationCommand.register(dispatcher);
         });
     }
 }
