@@ -1,6 +1,7 @@
 package com.ravistarr.bettercommands.command;
 
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
+import com.ravistarr.bettercommands.execute.ExecuteConditions;
 import com.ravistarr.bettercommands.give.GiveWithCommand;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.minecraft.commands.CommandSourceStack;
@@ -22,8 +23,10 @@ public final class BetterCommandsCommand {
             BetterCommandsEnchantSettingsCommand.nodes().forEach(root::then);
             root.then(BetterCommandsAttributeSettingsCommand.node(registryAccess));
             root.then(BetterCommandsGiveSettingsCommand.node());
+            root.then(BetterCommandsExecuteSettingsCommand.node());
             dispatcher.register(root);
             GiveWithCommand.register(dispatcher);
+            ExecuteConditions.register(dispatcher, registryAccess);
         });
     }
 }

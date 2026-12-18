@@ -13,6 +13,7 @@ public final class BetterCommandsConfigScreen {
     public static final String ENCHANTMENT_TAB_KEY = "config.bettercommands.tab.enchantments";
     public static final String ATTRIBUTE_TAB_KEY = "config.bettercommands.tab.attributes";
     public static final String GIVE_TAB_KEY = "config.bettercommands.tab.give";
+    public static final String EXECUTE_TAB_KEY = "config.bettercommands.tab.execute";
 
     private BetterCommandsConfigScreen() {
     }
@@ -116,6 +117,19 @@ public final class BetterCommandsConfigScreen {
         give.addEntry(entry.startIntField(label("give.maxDropsPerPlayer"), giveSettings.maxDropsPerPlayer)
             .setMin(1).setMax(BetterCommandsConfig.GiveSettings.MAX_DROPS_CEILING).setDefaultValue(128)
             .setSaveConsumer(value -> giveSettings.maxDropsPerPlayer = value)
+            .build());
+
+        BetterCommandsConfig.ExecuteSettings executeSettings = config.execute;
+        ConfigCategory execute = builder.getOrCreateCategory(Component.translatable(EXECUTE_TAB_KEY));
+        execute.addEntry(entry.startTextDescription(label("execute.hint")).build());
+        execute.addEntry(entry.startBooleanToggle(label("execute.enabled"), executeSettings.enabled)
+            .setDefaultValue(true)
+            .setSaveConsumer(value -> executeSettings.enabled = value)
+            .build());
+        execute.addEntry(entry.startIntField(label("execute.maxBlocksCompared"), executeSettings.maxBlocksCompared)
+            .setTooltip(label("execute.maxBlocksCompared.tooltip"))
+            .setMin(0).setMax(BetterCommandsConfig.ExecuteSettings.MAX_BLOCKS_CEILING).setDefaultValue(0)
+            .setSaveConsumer(value -> executeSettings.maxBlocksCompared = value)
             .build());
 
         return builder.build();

@@ -14,6 +14,12 @@
   - Value suggestions inside `[...]` for enchantments, potions, attribute modifiers and dye colors.
   - `/bettercommands give copy` turns the held item into a clickable, copyable `/give` command.
   - A Give settings tab and `/bettercommands give ...` settings commands.
+- **`/execute` module** (see `docs/execute.md`):
+  - `if|unless blocks` follows the `max_block_modifications` game rule instead of a hardcoded
+    32768 blocks, or a limit of its own from the config. Never below vanilla's 32768.
+  - New conditions for `if` and `unless`: `entities <targets> <count range>`,
+    `chance <0-1>` and `gamerule <rule> <value>` (number rules take a range).
+  - An Execute settings tab and `/bettercommands execute ...` settings commands.
 
 ## 2.0.0 (unreleased)
 

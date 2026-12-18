@@ -40,6 +40,9 @@ public final class BetterCommandsVanillaConfigScreen extends Screen {
         this.addRenderableWidget(Button.builder(tabLabel(BetterCommandsConfigScreen.GIVE_TAB_KEY), button ->
             openTab(new GiveSettingsScreen(this)))
             .bounds(x, y + 3 * (TAB_HEIGHT + TAB_SPACING), 200, TAB_HEIGHT).build());
+        this.addRenderableWidget(Button.builder(tabLabel(BetterCommandsConfigScreen.EXECUTE_TAB_KEY), button ->
+            openTab(new ExecuteSettingsScreen(this)))
+            .bounds(x, y + 4 * (TAB_HEIGHT + TAB_SPACING), 200, TAB_HEIGHT).build());
         this.addRenderableWidget(Button.builder(CommonComponents.GUI_DONE, button -> onClose())
             .bounds(x, this.height - 28, 200, TAB_HEIGHT).build());
     }
@@ -55,7 +58,7 @@ public final class BetterCommandsVanillaConfigScreen extends Screen {
         graphics.centeredText(this.font, this.title, this.width / 2, this.height / 4 - 24, 0xFFFFFFFF);
         graphics.centeredText(this.font,
             Component.translatable("config.bettercommands.fallback_hint"),
-            this.width / 2, this.height / 4 + 104, 0xFF808080);
+            this.width / 2, this.height / 4 + 128, 0xFF808080);
     }
 
     @Override

@@ -3,6 +3,7 @@ package com.ravistarr.bettercommands;
 import com.ravistarr.bettercommands.config.AttributeSettingsScreen;
 import com.ravistarr.bettercommands.config.BetterCommandsConfigScreen;
 import com.ravistarr.bettercommands.config.BetterCommandsVanillaConfigScreen;
+import com.ravistarr.bettercommands.config.ExecuteSettingsScreen;
 import com.ravistarr.bettercommands.config.GiveSettingsScreen;
 import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
 import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
@@ -23,6 +24,9 @@ public final class BetterCommandsClientTests implements FabricClientGameTest {
             context.setScreen(() -> new GiveSettingsScreen(null));
             context.waitForScreen(GiveSettingsScreen.class);
             context.takeScreenshot("bettercommands-give-fallback");
+            context.setScreen(() -> new ExecuteSettingsScreen(null));
+            context.waitForScreen(ExecuteSettingsScreen.class);
+            context.takeScreenshot("bettercommands-execute-fallback");
             context.setScreen(() -> new BetterCommandsVanillaConfigScreen(null));
             context.waitForScreen(BetterCommandsVanillaConfigScreen.class);
             context.takeScreenshot("bettercommands-settings-fallback");

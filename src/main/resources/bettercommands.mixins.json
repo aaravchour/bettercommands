@@ -54,7 +54,8 @@
     "enchant.UniformBonusCountMixin",
     "give.GiveCommandMixin",
     "give.ItemParserMixin",
-    "give.ItemParserStateMixin"
+    "give.ItemParserStateMixin",
+    "execute.ExecuteCommandMixin"
   ],
   "client": [
     "effect.EffectsInInventoryMixin",
