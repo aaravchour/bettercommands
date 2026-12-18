@@ -21,7 +21,7 @@ Loader refuses to load duplicates on the same classpath. Remove the old
 1. Install [Fabric Loader](https://fabricmc.net/use/) 0.20.1 or newer for Minecraft 26.4.1.
 2. Put these in your `mods` folder:
    - **ravistarr's better commands**, from [Modrinth](https://modrinth.com/mod/idLZenKH),
-     CurseForge or [GitHub releases](https://github.com/aaravchour/bettercommands/releases)
+     [CurseForge](https://www.curseforge.com/minecraft/mc-mods/better-enchant-commands) or [GitHub releases](https://github.com/aaravchour/bettercommands/releases)
    - [Fabric API](https://modrinth.com/mod/fabric-api) (required)
    - [Mod Menu](https://modrinth.com/mod/modmenu) and [Cloth Config](https://modrinth.com/mod/cloth-config)
      (optional: a settings button and the tabbed settings screen)
@@ -31,7 +31,7 @@ On a server, install the mod and Fabric API on the server. Players don't need th
 join, but players who have it see raised attribute limits (reach, step height, scale)
 without rubber-banding; see [`docs/attribute-limits.md`](docs/attribute-limits.md).
 
-The Modrinth and CurseForge pages used to host Better Enchant Command alone; from 2.0.0 they
+The [Modrinth](https://modrinth.com/mod/idLZenKH) and [CurseForge](https://www.curseforge.com/minecraft/mc-mods/better-enchant-commands) pages used to host Better Enchant Command alone; from 2.0.0 they
 host this merged mod.
 
 ## Supported versions
