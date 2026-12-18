@@ -2,6 +2,9 @@
 
 # ravistarr's better commands
 
+[![Modrinth downloads](https://img.shields.io/modrinth/dt/idLZenKH?logo=modrinth&label=Modrinth)](https://modrinth.com/mod/idLZenKH)
+[![Build](https://github.com/aaravchour/bettercommands/actions/workflows/build.yml/badge.svg)](https://github.com/aaravchour/bettercommands/actions/workflows/build.yml)
+
 **ravistarr's better commands** combines [Better Enchant Command](#enchantment-features)
 and [Better Effect Command](#effect-features) into a single Fabric mod for
 **Minecraft Java 26.4.1** (Java 25+, Fabric Loader 0.20.1+, Fabric API 0.169.5+26.4.1).
@@ -13,17 +16,34 @@ alongside either original mod** — the mod declares `breaks` entries so Fabric
 Loader refuses to load duplicates on the same classpath. Remove the old
 `betterenchantcommand` / `bettereffectcommand` jars when installing this one.
 
-## Supported target
+## Install
 
-| Minecraft | Loader | Java | Fabric API |
-| --- | --- | --- | --- |
-| 26.4.1 | Fabric | 25+ | 0.169.5+26.4.1 |
+1. Install [Fabric Loader](https://fabricmc.net/use/) 0.20.1 or newer for Minecraft 26.4.1.
+2. Put these in your `mods` folder:
+   - **ravistarr's better commands**, from [Modrinth](https://modrinth.com/mod/idLZenKH),
+     CurseForge or [GitHub releases](https://github.com/aaravchour/bettercommands/releases)
+   - [Fabric API](https://modrinth.com/mod/fabric-api) (required)
+   - [Mod Menu](https://modrinth.com/mod/modmenu) and [Cloth Config](https://modrinth.com/mod/cloth-config)
+     (optional: a settings button and the tabbed settings screen)
+3. Remove any old `betterenchantcommand` or `bettereffectcommand` jars.
 
-Other Minecraft versions and loaders are **not** supported. Version 1.0.0 targeted 26.2;
-the old 1.21.1 / 1.21.11 / 26.1.2 / 26.2 Forge and NeoForge ports of the original mods are
-not part of this merged mod.
+On a server, install the mod and Fabric API on the server. Players don't need the mod to
+join, but players who have it see raised attribute limits (reach, step height, scale)
+without rubber-banding; see [`docs/attribute-limits.md`](docs/attribute-limits.md).
 
-Download it from [Modrinth](https://modrinth.com/mod/better-enchant-command) or CurseForge.
+The Modrinth and CurseForge pages used to host Better Enchant Command alone; from 2.0.0 they
+host this merged mod.
+
+## Supported versions
+
+| Mod version | Minecraft | Loader | Java | Fabric API |
+| --- | --- | --- | --- | --- |
+| 2.0.0 | 26.4.1 | Fabric 0.20.1+ | 25+ | 0.169.5+26.4.1 |
+| 1.0.0 | 26.2 | Fabric 0.19.5+ | 25+ | 0.160.0+26.2 |
+
+Only the newest Minecraft version gets updates. Forge and NeoForge are not supported; the
+old Forge, NeoForge, 1.21.x and 26.1.2 ports of the original mods are not part of this
+merged mod.
 
 ## Enchantment features
 
@@ -125,10 +145,15 @@ Cloth Config is compiled against for the tabbed settings screen but is an
 optional runtime dependency (`suggests`): install it for the tabbed UI, or
 play without it and use the plain fallback screen.
 
+Releases are published to Modrinth and CurseForge by a GitHub Action when a
+`v<version>` GitHub release is published; see
+[CONTRIBUTING.md](CONTRIBUTING.md#releasing).
+
 ## Roadmap: improving every command
 
 `/enchant`, `/effect` and `/attribute` are done. [`docs/command-audit.md`](docs/command-audit.md)
-lists every vanilla command with its exact limits (read from the 26.2 jar),
+lists every vanilla command with its exact limits (audited against 26.2; re-check a command
+against 26.4.1 before working on it),
 what lifting each one would cost, and a ranked shortlist of what's next
 (`/give`, `/execute if blocks`, `/locate`, `/forceload`, ...).
 Requests and pull requests are welcome; see [CONTRIBUTING.md](CONTRIBUTING.md).
