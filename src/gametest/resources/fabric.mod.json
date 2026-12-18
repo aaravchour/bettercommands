@@ -24,7 +24,8 @@
     "fabric-client-gametest": [
       "com.ravistarr.bettercommands.BetterCommandsClientTests",
       "com.ravistarr.bettercommands.DisplayClientTests",
-      "com.ravistarr.bettercommands.EnchantmentClientTests"
+      "com.ravistarr.bettercommands.EnchantmentClientTests",
+      "com.ravistarr.bettercommands.GalleryCapture"
     ]
   },
   "depends": {

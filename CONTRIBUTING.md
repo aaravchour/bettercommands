@@ -61,5 +61,16 @@ shortlist of what to improve next. A new module (say `/give`) should:
    secrets and the `CURSEFORGE_PROJECT_ID` variable; see the top of
    `.github/workflows/publish.yml`.
 
+To refresh the Modrinth and CurseForge screenshots, run
+
+```sh
+BETTERCOMMANDS_GALLERY=1 ./gradlew runClientGameTest
+```
+
+`GalleryCapture` builds a world, runs the showcase commands and saves the shots to
+`build/run/clientGameTest/gallery`. It also saves one frame every other tick to `gallery/frames`,
+which `ffmpeg -framerate 12 -i frame_%05d.png -c:v libx264 -pix_fmt yuv420p demo.mp4` turns into
+a video. Without the variable the test does nothing, so normal test runs are unaffected.
+
 When porting to a new Minecraft version, run `./gradlew runClientGameTest` too, and check every
 mixin still applies: a failed injection stops the game test server at startup.
