@@ -3,6 +3,7 @@ package com.ravistarr.bettercommands.command;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.ravistarr.bettercommands.execute.ExecuteConditions;
 import com.ravistarr.bettercommands.give.GiveWithCommand;
+import com.ravistarr.bettercommands.locate.BetterLocateCommand;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.CommandPermissionLevels;
@@ -24,9 +25,11 @@ public final class BetterCommandsCommand {
             root.then(BetterCommandsAttributeSettingsCommand.node(registryAccess));
             root.then(BetterCommandsGiveSettingsCommand.node());
             root.then(BetterCommandsExecuteSettingsCommand.node());
+            root.then(BetterCommandsLocateSettingsCommand.node());
             dispatcher.register(root);
             GiveWithCommand.register(dispatcher);
             ExecuteConditions.register(dispatcher, registryAccess);
+            BetterLocateCommand.register(dispatcher);
         });
     }
 }

@@ -39,6 +39,41 @@ public final class BetterCommandsConfig {
     public AttributeSettings attributes = new AttributeSettings();
     public GiveSettings give = new GiveSettings();
     public ExecuteSettings execute = new ExecuteSettings();
+    public LocateSettings locate = new LocateSettings();
+
+    /**
+     * Settings for {@code /locate}. Each kind of search has a default range (used when the command
+     * gives none) and a most-allowed range (for the optional range argument). Neither goes below
+     * vanilla's range, and both stay under hard ceilings.
+     */
+    public static final class LocateSettings {
+        public static final int VANILLA_STRUCTURE_RADIUS = 100;
+        public static final int VANILLA_BIOME_RADIUS = 6400;
+        public static final int VANILLA_POI_RADIUS = 256;
+        public static final int STRUCTURE_CEILING = 500;
+        public static final int BIOME_CEILING = 50_000;
+        public static final int POI_CEILING = 2048;
+
+        public boolean enabled = true;
+        /** Biome searches typed by players run on a background thread and report when done. */
+        public boolean biomeSearchInBackground = true;
+        /** Structure search range, in the structure placement grid's steps (vanilla: 100). */
+        public int structureRadius = VANILLA_STRUCTURE_RADIUS;
+        public int maxStructureRadius = 300;
+        /** Biome search range in blocks (vanilla: 6400). */
+        public int biomeRadius = VANILLA_BIOME_RADIUS;
+        public int maxBiomeRadius = 25_600;
+        /** Point-of-interest search range in blocks (vanilla: 256). */
+        public int poiRadius = VANILLA_POI_RADIUS;
+        public int maxPoiRadius = 1024;
+
+        public int maxStructure() { return Math.clamp(maxStructureRadius, VANILLA_STRUCTURE_RADIUS, STRUCTURE_CEILING); }
+        public int maxBiome() { return Math.clamp(maxBiomeRadius, VANILLA_BIOME_RADIUS, BIOME_CEILING); }
+        public int maxPoi() { return Math.clamp(maxPoiRadius, VANILLA_POI_RADIUS, POI_CEILING); }
+        public int structure() { return Math.clamp(structureRadius, VANILLA_STRUCTURE_RADIUS, maxStructure()); }
+        public int biome() { return Math.clamp(biomeRadius, VANILLA_BIOME_RADIUS, maxBiome()); }
+        public int poi() { return Math.clamp(poiRadius, VANILLA_POI_RADIUS, maxPoi()); }
+    }
 
     /**
      * Settings for {@code /execute}. Vanilla compares at most 32768 blocks in {@code if|unless blocks};
@@ -155,6 +190,10 @@ public final class BetterCommandsConfig {
         return get().execute;
     }
 
+    public static LocateSettings locate() {
+        return get().locate;
+    }
+
     public NumeralStyle numeralStyle() {
         return numeralStyle == null ? NumeralStyle.ROMAN : numeralStyle;
     }
@@ -192,6 +231,9 @@ public final class BetterCommandsConfig {
         }
         if (execute == null) {
             execute = new ExecuteSettings();
+        }
+        if (locate == null) {
+            locate = new LocateSettings();
         }
     }
 

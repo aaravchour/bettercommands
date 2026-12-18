@@ -14,6 +14,7 @@ public final class BetterCommandsConfigScreen {
     public static final String ATTRIBUTE_TAB_KEY = "config.bettercommands.tab.attributes";
     public static final String GIVE_TAB_KEY = "config.bettercommands.tab.give";
     public static final String EXECUTE_TAB_KEY = "config.bettercommands.tab.execute";
+    public static final String LOCATE_TAB_KEY = "config.bettercommands.tab.locate";
 
     private BetterCommandsConfigScreen() {
     }
@@ -130,6 +131,49 @@ public final class BetterCommandsConfigScreen {
             .setTooltip(label("execute.maxBlocksCompared.tooltip"))
             .setMin(0).setMax(BetterCommandsConfig.ExecuteSettings.MAX_BLOCKS_CEILING).setDefaultValue(0)
             .setSaveConsumer(value -> executeSettings.maxBlocksCompared = value)
+            .build());
+
+        BetterCommandsConfig.LocateSettings locateSettings = config.locate;
+        ConfigCategory locate = builder.getOrCreateCategory(Component.translatable(LOCATE_TAB_KEY));
+        locate.addEntry(entry.startTextDescription(label("locate.hint")).build());
+        locate.addEntry(entry.startBooleanToggle(label("locate.enabled"), locateSettings.enabled)
+            .setDefaultValue(true)
+            .setSaveConsumer(value -> locateSettings.enabled = value)
+            .build());
+        locate.addEntry(entry.startBooleanToggle(label("locate.biomeSearchInBackground"),
+                locateSettings.biomeSearchInBackground)
+            .setDefaultValue(true)
+            .setSaveConsumer(value -> locateSettings.biomeSearchInBackground = value)
+            .build());
+        locate.addEntry(entry.startIntField(label("locate.structureRadius"), locateSettings.structureRadius)
+            .setMin(BetterCommandsConfig.LocateSettings.VANILLA_STRUCTURE_RADIUS).setMax(BetterCommandsConfig.LocateSettings.STRUCTURE_CEILING)
+            .setDefaultValue(BetterCommandsConfig.LocateSettings.VANILLA_STRUCTURE_RADIUS)
+            .setSaveConsumer(value -> locateSettings.structureRadius = value)
+            .build());
+        locate.addEntry(entry.startIntField(label("locate.maxStructureRadius"), locateSettings.maxStructureRadius)
+            .setMin(BetterCommandsConfig.LocateSettings.VANILLA_STRUCTURE_RADIUS).setMax(BetterCommandsConfig.LocateSettings.STRUCTURE_CEILING)
+            .setDefaultValue(300)
+            .setSaveConsumer(value -> locateSettings.maxStructureRadius = value)
+            .build());
+        locate.addEntry(entry.startIntField(label("locate.biomeRadius"), locateSettings.biomeRadius)
+            .setMin(BetterCommandsConfig.LocateSettings.VANILLA_BIOME_RADIUS).setMax(BetterCommandsConfig.LocateSettings.BIOME_CEILING)
+            .setDefaultValue(BetterCommandsConfig.LocateSettings.VANILLA_BIOME_RADIUS)
+            .setSaveConsumer(value -> locateSettings.biomeRadius = value)
+            .build());
+        locate.addEntry(entry.startIntField(label("locate.maxBiomeRadius"), locateSettings.maxBiomeRadius)
+            .setMin(BetterCommandsConfig.LocateSettings.VANILLA_BIOME_RADIUS).setMax(BetterCommandsConfig.LocateSettings.BIOME_CEILING)
+            .setDefaultValue(25_600)
+            .setSaveConsumer(value -> locateSettings.maxBiomeRadius = value)
+            .build());
+        locate.addEntry(entry.startIntField(label("locate.poiRadius"), locateSettings.poiRadius)
+            .setMin(BetterCommandsConfig.LocateSettings.VANILLA_POI_RADIUS).setMax(BetterCommandsConfig.LocateSettings.POI_CEILING)
+            .setDefaultValue(BetterCommandsConfig.LocateSettings.VANILLA_POI_RADIUS)
+            .setSaveConsumer(value -> locateSettings.poiRadius = value)
+            .build());
+        locate.addEntry(entry.startIntField(label("locate.maxPoiRadius"), locateSettings.maxPoiRadius)
+            .setMin(BetterCommandsConfig.LocateSettings.VANILLA_POI_RADIUS).setMax(BetterCommandsConfig.LocateSettings.POI_CEILING)
+            .setDefaultValue(1024)
+            .setSaveConsumer(value -> locateSettings.maxPoiRadius = value)
             .build());
 
         return builder.build();

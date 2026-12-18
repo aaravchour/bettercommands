@@ -32,5 +32,16 @@
   "config.bettercommands.execute.maxBlocksCompared": "Max Blocks for if|unless blocks",
   "config.bettercommands.execute.maxBlocksCompared.tooltip": "0 follows the max_block_modifications game rule, like /fill and /clone. Never below vanilla's 32768.",
   "config.bettercommands.execute.hint": "Raises the 32768-block limit of /execute if|unless blocks and adds if|unless entities <targets> <count>, chance <0-1> and gamerule <rule> <value>.",
-  "config.bettercommands.execute.fallbackHint": "Block limit: install Cloth Config or use /bettercommands execute"
+  "config.bettercommands.execute.fallbackHint": "Block limit: install Cloth Config or use /bettercommands execute",
+  "config.bettercommands.tab.locate": "Locate",
+  "config.bettercommands.locate.enabled": "Better /locate",
+  "config.bettercommands.locate.biomeSearchInBackground": "Search Biomes in the Background",
+  "config.bettercommands.locate.structureRadius": "Structure Search Range (steps)",
+  "config.bettercommands.locate.maxStructureRadius": "Max Structure Range per Search",
+  "config.bettercommands.locate.biomeRadius": "Biome Search Range (blocks)",
+  "config.bettercommands.locate.maxBiomeRadius": "Max Biome Range per Search",
+  "config.bettercommands.locate.poiRadius": "POI Search Range (blocks)",
+  "config.bettercommands.locate.maxPoiRadius": "Max POI Range per Search",
+  "config.bettercommands.locate.hint": "Ranges are used when /locate gives none; the max ranges cap /locate <kind> <target> <range>. Never below vanilla. Results show which way to head.",
+  "config.bettercommands.locate.fallbackHint": "Ranges: install Cloth Config or use /bettercommands locate"
 }
