@@ -96,6 +96,14 @@ Difficulty: **low** means a bound change or a redirect in the command tree, **me
 | `/fetchprofile` | none | n/a | none | n/a | No |
 | **Dev-only** (registered only when `SharedConstants.DEBUG_DEV_COMMANDS` or `IS_RUNNING_IN_IDE`): `/raid` (`omenlvl` and `setomen` take `integer(0)`), `/warden_spawn_tracker` (`warning_level` is `integer(0, 4)`), `/debugpath`, `/debugmobspawning`, `/spawn_armor_trims`, `/serverpack`, `/debugconfig`; `/chase` (needs `DEBUG_CHASE_COMMAND`; follow port is `integer(1, 65535)`, lead port is `integer(1024, 65535)`) | See left (`Commands#<init>`). | Not available on normal servers. | none | n/a | No |
 
+## Usability (not limits)
+
+Separately from limits, 2.1.0 adds helpers that work across commands; see
+[`usability.md`](usability.md): did-you-mean hints, old game rule names, time units in
+`/effect give` and `/weather`, plain-word `/summon` options, copying what you look at,
+clickable `/data get` results, `/help` examples, undo for `/fill` / `/clone` / `/setblock`,
+and confirmation for risky `/kill` and `/fill`.
+
 ## Ranked shortlist
 
 1. **`/attribute`: configurable attribute caps (done: see `attribute-limits.md`).** This is the closest match to what the mod already does for effects and enchantments. Users already ask for it: more than 1024 max health, more than 2048 attack damage, scale above 16 or below 0.0625, step height above 10, and more than 64 interaction range. Every clamp is in one place, `RangedAttribute#sanitizeValue`, so a single mixin with a per-attribute config map covers all of them. The catch is syncing. Most attributes are `setSyncable(true)` and the client re-clamps them with its own copy of the registry, so lifting a synced attribute on the server alone causes rubber-banding and wrong hitboxes. Ship non-synced attributes (attack damage, follow range, knockback resistance, tempt range, spawn reinforcements, attack knockback) as server-only. Put synced attributes behind the mod's existing client component, and send the configured caps to the client on join.
